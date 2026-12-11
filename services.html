@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Services | Silicon Mango — Impact Technology Partner for NGOs &amp; CSR</title>
     <meta
       name="description"
@@ -12,6 +12,7 @@
       name="keywords"
       content="NGO technology partner India, CSR volunteer management system, website development for NGOs, workflow automation n8n 80G receipts, private RAG AI for NGOs, ERPNext CiviCRM implementation, on-premise GPU server"
     />
+    <meta name="theme-color" content="#0a1713" />
     <link rel="canonical" href="https://www.siliconmango.com/services.html" />
 
     <!-- Open Graph / Social -->
@@ -35,6 +36,19 @@
 
     <link rel="icon" href="images/favicon-32x32.png" />
 
+    <!-- Opt in to motion-driven reveals before first paint (skipped for reduced motion) -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        root.classList.add("svc-motion");
+        // Safety net: if the Motion module never loads, show everything.
+        window.setTimeout(function () {
+          if (!window.__svcMotionReady) root.classList.remove("svc-motion");
+        }, 2500);
+      })();
+    </script>
+
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,20 +56,9 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-
-    <!-- Bootstrap CSS -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css"
-      integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2"
-      crossorigin="anonymous"
-    />
-    <!-- Font Awesome -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
-    />
-    <link rel="stylesheet" href="style.css?v=2.6" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="site.css?v=3.5" />
+    <link rel="stylesheet" href="services.css?v=5.2" />
 
     <!-- JSON-LD Structured Data: Service Schema -->
     <script type="application/ld+json">
@@ -92,263 +95,294 @@
     </script>
   </head>
 
-  <body class="svc-page">
-    <!-- Sticky Header & Navigation with Persistent Enquire Now CTA -->
-    <header class="svc-sticky-header">
-      <div class="container">
-        <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Primary Navigation">
-          <a class="navbar-brand d-flex align-items-center" href="index.html">
-            <img src="images/logo 1.png" alt="Silicon Mango Logo" class="logo-h" />
-            <div class="brand-text-wrapper">
-              <span class="head-text">Silicon Mango</span>
-              <span class="brand-tagline">10x Better <span class="tagline-pipe">|</span> 10x Cheaper</span>
-            </div>
+  <body class="svc-page sm-scope">
+    <!-- Icon sprite (Lucide-style, stroke icons) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <symbol id="ic-website" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity="0.14" stroke="none" d="M2.75 6.5A2.5 2.5 0 0 1 5.25 4h13.5a2.5 2.5 0 0 1 2.5 2.5V9H2.75z"></path><rect x="2.75" y="4" width="18.5" height="16" rx="2.5"></rect><path d="M2.75 9h18.5"></path><circle style="color: var(--amber)" cx="5.75" cy="6.5" r="0.85" fill="currentColor" stroke="none"></circle><circle cx="8.35" cy="6.5" r="0.85" fill="currentColor" stroke="none"></circle><rect fill="currentColor" fill-opacity="0.14" stroke="none" x="6" y="12" width="6.5" height="5" rx="1"></rect><rect x="6" y="12" width="6.5" height="5" rx="1"></rect><path d="M15.5 12.5h3M15.5 15h3M15.5 17.5h1.75"></path></symbol>
+      <symbol id="ic-software" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect fill="currentColor" fill-opacity="0.14" stroke="none" x="2.75" y="3.75" width="18.5" height="13.5" rx="2.5"></rect><rect x="2.75" y="3.75" width="18.5" height="13.5" rx="2.5"></rect><path d="M8.5 21h7M12 17.25V21"></path><path d="M7.25 13.75v-2.5M10.5 13.75V9.5M13.75 13.75v-1.75"></path><path style="color: var(--amber)" d="M17 13.75V7.25"></path></symbol>
+      <symbol id="ic-automation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.75" y="3.75" width="6.5" height="6.5" rx="1.75"></rect><rect fill="currentColor" fill-opacity="0.14" stroke="none" x="14.75" y="13.75" width="6.5" height="6.5" rx="1.75"></rect><rect x="14.75" y="13.75" width="6.5" height="6.5" rx="1.75"></rect><path d="M9.25 7h6.25a2.5 2.5 0 0 1 2.5 2.5v4.25"></path><path style="color: var(--amber)" d="M7 13.25 4.75 17h3.5l-2.25 3.75"></path></symbol>
+      <symbol id="ic-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect fill="currentColor" fill-opacity="0.14" stroke="none" x="5.75" y="5.75" width="12.5" height="12.5" rx="2.5"></rect><rect x="5.75" y="5.75" width="12.5" height="12.5" rx="2.5"></rect><path d="M9.5 2.75v3M14.5 2.75v3M9.5 18.25v3M14.5 18.25v3M2.75 9.5h3M2.75 14.5h3M18.25 9.5h3M18.25 14.5h3"></path><path style="color: var(--amber)" d="M12 8.5l.95 2.55 2.55.95-2.55.95L12 15.5l-.95-2.55L8.5 12l2.55-.95z" fill="currentColor" stroke="none"></path></symbol>
+      <symbol id="ic-hardware" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.25" y="3.75" width="17.5" height="7" rx="2"></rect><rect fill="currentColor" fill-opacity="0.14" stroke="none" x="3.25" y="13.25" width="17.5" height="7" rx="2"></rect><rect x="3.25" y="13.25" width="17.5" height="7" rx="2"></rect><circle style="color: var(--amber)" cx="7" cy="7.25" r="1" fill="currentColor" stroke="none"></circle><circle cx="7" cy="16.75" r="1" fill="currentColor" stroke="none"></circle><path d="M11 7.25h6M11 16.75h6"></path></symbol>
+      <symbol id="ic-opensource" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle fill="currentColor" fill-opacity="0.14" stroke="none" cx="6.5" cy="5.5" r="2.25"></circle><circle cx="6.5" cy="5.5" r="2.25"></circle><circle cx="6.5" cy="18.5" r="2.25"></circle><path d="M6.5 7.75v8.5"></path><path d="M17.5 10.75c0 3.9-3.6 4.2-8.9 6.4"></path><circle style="color: var(--amber)" cx="17.5" cy="8.5" r="2.25"></circle></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a.5.5 0 0 0 .77.42l11.5-7.5a.5.5 0 0 0 0-.84L7.77 4.08A.5.5 0 0 0 7 4.5z" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+      <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10" /><path d="M10 20c5.5-2.5.8-6.4 3-10" /><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" /><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" /></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" /><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" /><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" /></symbol>
+      <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4" /><path d="M8 2v4" /><path d="M3 10h18" /></symbol>
+      <symbol id="i-calendar-check" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4" /><path d="M8 2v4" /><path d="M3 10h18" /><path d="m9 16 2 2 4-4" /></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></symbol>
+      <symbol id="i-workflow" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2" /><path d="M7 11v4a2 2 0 0 0 2 2h4" /><rect x="13" y="13" width="8" height="8" rx="2" /></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="9" y="9" width="6" height="6" /><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2" /></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z" /></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.54 21.69a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.63l-19 6.5a.5.5 0 0 0-.02.93l7.93 3.18a2 2 0 0 1 1.11 1.11z" /><path d="m21.85 2.15-10.94 10.94" /></symbol>
+      <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5" /><rect x="2" y="6" width="14" height="12" rx="2" /></symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol>
+      <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2" /><path d="M12 18h.01" /></symbol>
+      <symbol id="i-presentation" viewBox="0 0 24 24"><path d="M2 3h20" /><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /><path d="m7 21 5-5 5 5" /></symbol>
+      <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 9.9-1" /></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></symbol>
+      <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /><path d="m10 15 5-3-5-3z" /></symbol>
+    </svg>
+
+    <a class="svc-skip" href="#main-content">Skip to content</a>
+    <div class="svc-progress" aria-hidden="true"></div>
+
+    <!-- Header: plain text at the top, frosted glass once scrolled; hides while scrolling down -->
+    <header class="svc-header" id="svcHeader">
+      <div class="svc-container">
+        <nav class="svc-nav" aria-label="Primary Navigation">
+          <a class="svc-brand" href="index.html">
+            <img src="images/logo 1.png" alt="" width="40" height="40" />
+            <span class="svc-brand-name">Silicon Mango</span>
           </a>
 
-          <div class="d-flex align-items-center ml-auto d-lg-none" style="gap: 10px;">
-            <a href="#enquire-form" class="svc-header-cta py-2 px-3" data-scroll-enquire>
-              Enquire Now
-            </a>
-            <button
-              class="navbar-toggler"
-              type="button"
-              data-toggle="collapse"
-              data-target="#svcNavbarNav"
-              aria-controls="svcNavbarNav"
-              aria-expanded="false"
-              aria-label="Toggle navigation"
-            >
-              <span class="navbar-toggler-icon"></span>
-            </button>
-          </div>
+          <ul class="svc-nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li class="svc-nav-item--menu">
+              <button type="button" class="svc-nav-trigger" aria-expanded="false" aria-controls="svcServicesMenu" aria-current="page">
+                Services <svg class="i" aria-hidden="true"><use href="#i-chevron-down" /></svg>
+              </button>
+              <div class="svc-mega" id="svcServicesMenu">
+                <ul class="svc-mega-grid">
+                  <li>
+                    <a href="/services/website-development.html">
+                      <svg class="svc-mega-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-website" /></svg>
+                      <span><strong>Website Development</strong><span>Donor-ready sites with 80G pages and online giving</span></span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/services/software-development.html">
+                      <svg class="svc-mega-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-software" /></svg>
+                      <span><strong>Software Development</strong><span>Custom portals and MIS built around your programs</span></span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/services/workflow-automation.html">
+                      <svg class="svc-mega-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-automation" /></svg>
+                      <span><strong>Workflow Automation</strong><span>Receipts, reports and admin that run themselves</span></span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/services/ai-solutions.html">
+                      <svg class="svc-mega-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-ai" /></svg>
+                      <span><strong>AI Solutions</strong><span>Private AI that works on your own data</span></span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/services/hardware-solutions.html">
+                      <svg class="svc-mega-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-hardware" /></svg>
+                      <span><strong>Hardware Solutions</strong><span>On-premise servers and office infrastructure</span></span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/services/open-source-deployment.html">
+                      <svg class="svc-mega-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-opensource" /></svg>
+                      <span><strong>Open Source Deployment</strong><span>Enterprise tools without licence fees</span></span>
+                    </a>
+                  </li>
+                </ul>
+                <a class="svc-mega-all" href="#our-services">See all services <svg class="i" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
+              </div>
+            </li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Resources</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li>
+              <a href="https://academy.siliconmango.in" target="_blank" rel="noopener">
+                Academy <svg class="i svc-ext" aria-hidden="true"><use href="#i-arrow-up-right" /></svg><span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          </ul>
 
-          <div class="collapse navbar-collapse" id="svcNavbarNav">
-            <ul class="navbar-nav ml-auto align-items-lg-center svc-nav-pill">
-              <li class="nav-item">
-                <a class="nav-link" href="index.html">Home</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link active" href="services.html" aria-current="page">Services</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="about.html">About Us</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="blog.html">Resources</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="contact.html">Contact Us</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="https://academy.siliconmango.in" target="_blank" rel="noopener">
-                  Academy
-                </a>
-              </li>
-              <li class="nav-item d-none d-lg-block ml-lg-2">
-                <a href="#enquire-form" class="svc-header-cta" data-scroll-enquire>
-                  Enquire Now <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                </a>
-              </li>
+          <a href="#enquire-form" class="svc-btn svc-nav-cta svc-nav-cta-desktop" data-scroll-enquire>Enquire Now</a>
+          <a href="#enquire-form" class="svc-btn svc-nav-cta svc-nav-cta-mobile" data-scroll-enquire>Enquire Now</a>
+          <button
+            type="button"
+            class="svc-menu-btn"
+            aria-controls="svcMobileMenu"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <svg class="i i-menu" aria-hidden="true"><use href="#i-menu" /></svg>
+            <svg class="i i-close" aria-hidden="true"><use href="#i-x" /></svg>
+          </button>
+        </nav>
+
+        <div class="svc-mobile-menu" id="svcMobileMenu">
+          <div>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="services.html" aria-current="page">Services</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="blog.html">Resources</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="https://academy.siliconmango.in" target="_blank" rel="noopener">Academy <svg class="i svc-ext" aria-hidden="true"><use href="#i-arrow-up-right" /></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
             </ul>
           </div>
-        </nav>
+        </div>
       </div>
     </header>
 
-    <main id="main-content">
-      <!-- Section 1: Hero Banner (3-Slide Interactive Carousel — All slides rendered in DOM for crawlers) -->
-      <section class="svc-hero-section" aria-label="Services Overview Carousel">
-        <div class="svc-hero-grid-bg" aria-hidden="true"></div>
-        <div class="container svc-carousel-shell" id="svcHeroCarousel">
-          <div class="svc-slides-stage">
+    <main id="main-content" tabindex="-1">
+      <!-- Section 1: Hero (3 slides, all rendered in DOM for crawlers) -->
+      <section class="svc-hero" aria-label="Services Overview Carousel">
+
+        <div class="svc-container svc-carousel" id="svcHeroCarousel" style="--slide-ms: 11000ms">
+          <div class="svc-stage">
             <!-- Slide 1: Focus on Mission -->
-            <article class="svc-hero-slide is-active" data-slide-index="0" aria-hidden="false">
-              <div class="row align-items-center">
-                <div class="col-lg-6 mb-4 mb-lg-0">
-                  <span class="svc-slide-kicker">
-                    <i class="fas fa-seedling" aria-hidden="true"></i> Focus on Mission
-                  </span>
-                  <h1 class="svc-hero-title">
-                    We Take the Tech Burden Off Your Shoulders—So You Can Multiply Your Social Impact.
-                  </h1>
-                  <p class="svc-hero-sub">
-                    Purpose-built websites, custom software, and automation designed for NGOs, foundations, and CSR teams that want higher productivity without technical overwhelm.
-                  </p>
-                  <div class="svc-hero-actions">
-                    <a href="#enquire-form" class="svc-btn-amber" data-scroll-enquire>
-                      Enquire Now <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                    <a href="#our-services" class="svc-btn-ghost">
-                      Explore Our Services
-                    </a>
+            <article class="svc-slide is-active" id="mission" data-slide-index="0" aria-roledescription="slide" aria-label="1 of 3">
+              <div class="svc-slide-copy">
+                <h1 class="svc-hero-title" data-hero-item>
+                  We Take the Tech Burden Off Your Shoulders—So You Can Multiply Your Social Impact.
+                </h1>
+                <p class="svc-hero-sub" data-hero-item>
+                  Purpose-built websites, custom software, and automation designed for NGOs, foundations, and CSR teams that want higher productivity without technical overwhelm.
+                </p>
+                <div class="svc-hero-actions" data-hero-item>
+                  <a href="#enquire-form" class="svc-btn svc-btn--amber" data-scroll-enquire>
+                    Enquire Now <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+                  </a>
+                  <a href="#our-services" class="svc-btn svc-btn--ghost">Explore Our Services</a>
+                </div>
+              </div>
+              <div class="svc-visual svc-band" data-hero-visual>
+                <figure class="svc-tile svc-tile--media">
+                  <img
+                    src="images/hero-team-workspace.jpg"
+                    alt="Team working together over laptops, tablets and printed reports at a shared desk"
+                    width="1080"
+                    height="1350"
+                    fetchpriority="high"
+                  />
+                </figure>
+                <div class="svc-tile svc-tile--light svc-dash" aria-label="Simplified NGO Program Dashboard Mockup">
+                  <div class="svc-dash-top">
+                    <span><strong>Program Impact Overview</strong>Live MIS</span>
+                    <span class="svc-dash-pill">Auto-Synced</span>
+                  </div>
+                  <div class="svc-dash-metrics">
+                    <div class="svc-dash-stat">
+                      <strong data-count-to="12480">12,480</strong>
+                      <span>Beneficiaries Tracked</span>
+                    </div>
+                    <div class="svc-dash-stat">
+                      <strong data-count-to="100" data-count-suffix="%">100%</strong>
+                      <span>80G Receipts Automated</span>
+                    </div>
+                    <div class="svc-dash-stat">
+                      <strong>Zero</strong>
+                      <span>Vendor Lock-In</span>
+                    </div>
                   </div>
                 </div>
-                <div class="col-lg-6">
-                  <div class="svc-visual-panel">
-                    <div class="svc-slide1-visual">
-                      <div class="svc-photo-frame">
-                        <img
-                          src="images/hero-social-tech.jpg"
-                          alt="NGO program dashboard alongside grassroots community impact"
-                        />
-                        <div class="svc-photo-caption">
-                          <span><i class="fas fa-map-marker-alt text-warning mr-1" aria-hidden="true"></i> Grassroots &amp; CSR Program Sync</span>
-                          <span class="badge badge-success">Offline Ready</span>
-                        </div>
-                      </div>
-                      <div class="svc-dash-mock" aria-label="Simplified NGO Program Dashboard Mockup">
-                        <div class="svc-dash-top">
-                          <span><strong class="text-white">Program Impact Overview</strong> &bull; Live MIS</span>
-                          <span class="svc-dash-pill">Auto-Synced</span>
-                        </div>
-                        <div class="svc-dash-metrics">
-                          <div class="svc-dash-stat">
-                            <strong>12,480</strong>
-                            <span>Beneficiaries Tracked</span>
-                          </div>
-                          <div class="svc-dash-stat">
-                            <strong>100%</strong>
-                            <span>80G Receipts Automated</span>
-                          </div>
-                          <div class="svc-dash-stat">
-                            <strong>Zero</strong>
-                            <span>Vendor Lock-In</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                <div class="svc-tile svc-tile--dark svc-sync">
+                  <svg class="i svc-tile-icon" aria-hidden="true"><use href="#i-map-pin" /></svg>
+                  <div>
+                    <p class="svc-tile-title">Grassroots &amp; CSR Program Sync</p>
+                    <span class="svc-badge svc-badge--green">Offline Ready</span>
                   </div>
                 </div>
               </div>
             </article>
 
             <!-- Slide 2: Partnership Over Transactions -->
-            <article class="svc-hero-slide" data-slide-index="1" aria-hidden="true">
-              <div class="row align-items-center">
-                <div class="col-lg-6 mb-4 mb-lg-0">
-                  <span class="svc-slide-kicker amber">
-                    <i class="fas fa-hands-helping" aria-hidden="true"></i> Partnership Over Transactions
-                  </span>
-                  <h2 class="svc-hero-title">
-                    Not Just a Tech Vendor—Your Long-Term Impact Partner.
-                  </h2>
-                  <p class="svc-hero-sub">
-                    Built by technologists who have worked inside grassroots NGOs and CSR ecosystems. We speak your language, understand donor compliance, and build for sustainability.
-                  </p>
-                  <div class="svc-hero-actions">
-                    <button
-                      type="button"
-                      class="svc-btn-amber"
-                      data-toggle="modal"
-                      data-target="#discoveryCallModal"
-                    >
-                      Book a Discovery Call <i class="fas fa-calendar-check" aria-hidden="true"></i>
-                    </button>
-                    <a href="#why-choose-us" class="svc-btn-ghost">
-                      Why NGOs Choose Us
-                    </a>
-                  </div>
+            <article class="svc-slide" id="partnership" data-slide-index="1" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true" inert>
+              <div class="svc-slide-copy">
+                <h2 class="svc-hero-title" data-hero-item>
+                  Not Just a Tech Vendor—Your Long-Term Impact Partner.
+                </h2>
+                <p class="svc-hero-sub" data-hero-item>
+                  Built by technologists who have worked inside grassroots NGOs and CSR ecosystems. We speak your language, understand donor compliance, and build for sustainability.
+                </p>
+                <div class="svc-hero-actions" data-hero-item>
+                  <a href="#enquire-form" class="svc-btn svc-btn--amber" data-scroll-enquire>
+                    Enquire Now <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+                  </a>
+                  <button type="button" class="svc-btn svc-btn--ghost" data-open-discovery>
+                    Book a Discovery Call <svg class="i" aria-hidden="true"><use href="#i-calendar-check" /></svg>
+                  </button>
                 </div>
-                <div class="col-lg-6">
-                  <div class="svc-visual-panel">
-                    <div class="svc-partner-board">
-                      <div class="svc-whiteboard-card">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                          <span class="font-weight-bold" style="font-size: 13px; color: #0F2922;">
-                            <i class="fas fa-chalkboard-teacher text-warning mr-1" aria-hidden="true"></i> Architecture Whiteboard
-                          </span>
-                          <span class="badge badge-warning text-dark">Joint Discovery</span>
-                        </div>
-                        <div class="svc-wb-item">
-                          <span class="svc-wb-dot"></span>
-                          <div><strong>Field Reality First:</strong> Designed for low-bandwidth districts &amp; regional languages.</div>
-                        </div>
-                        <div class="svc-wb-item">
-                          <span class="svc-wb-dot"></span>
-                          <div><strong>Donor Compliance:</strong> 80G, 12A &amp; quarterly CSR audit trails mapped in.</div>
-                        </div>
-                        <div class="svc-wb-item">
-                          <span class="svc-wb-dot"></span>
-                          <div><strong>Team Handover:</strong> Staff trained with plain-English playbooks.</div>
-                        </div>
-                      </div>
-                      <div class="svc-tablet-card">
-                        <div>
-                          <div class="svc-tablet-badge mb-2">
-                            <i class="fas fa-tablet-alt mr-1" aria-hidden="true"></i> Field Survey Tablet
-                          </div>
-                          <div class="svc-tablet-check"><i class="fas fa-check-circle text-warning mr-2" aria-hidden="true"></i>KoboToolbox Sync</div>
-                          <div class="svc-tablet-check"><i class="fas fa-check-circle text-warning mr-2" aria-hidden="true"></i>SHG Ledger Validation</div>
-                          <div class="svc-tablet-check"><i class="fas fa-check-circle text-warning mr-2" aria-hidden="true"></i>Zero Manual Re-entry</div>
-                        </div>
-                        <div class="mt-3 pt-2" style="border-top: 1px solid rgba(255,255,255,0.12); font-size: 12px; color: #FDE68A;">
-                          80% Team from Social Sector
-                        </div>
-                      </div>
+              </div>
+              <div class="svc-visual svc-band svc-band--partner" data-hero-visual>
+                  <div class="svc-tile svc-tile--light svc-wb">
+                    <div class="svc-wb-head">
+                      <span><svg class="i" aria-hidden="true"><use href="#i-presentation" /></svg>Architecture Whiteboard</span>
+                      <span class="svc-badge svc-badge--amber">Joint Discovery</span>
+                    </div>
+                    <div class="svc-wb-item">
+                      <div><strong>Field Reality First</strong> Designed for low-bandwidth districts &amp; regional languages.</div>
+                    </div>
+                    <div class="svc-wb-item">
+                      <div><strong>Donor Compliance</strong> 80G, 12A &amp; quarterly CSR audit trails mapped in.</div>
+                    </div>
+                    <div class="svc-wb-item">
+                      <div><strong>Team Handover</strong> Staff trained with plain-English playbooks.</div>
                     </div>
                   </div>
-                </div>
+                  <div class="svc-tile svc-tile--dark svc-tablet">
+                    <div class="svc-tablet-badge">
+                      <svg class="i" aria-hidden="true"><use href="#i-tablet" /></svg> Field Survey Tablet
+                    </div>
+                    <div class="svc-tablet-check"><svg class="i" aria-hidden="true"><use href="#i-check-circle" /></svg>KoboToolbox Sync</div>
+                    <div class="svc-tablet-check"><svg class="i" aria-hidden="true"><use href="#i-check-circle" /></svg>SHG Ledger Validation</div>
+                    <div class="svc-tablet-check"><svg class="i" aria-hidden="true"><use href="#i-check-circle" /></svg>Zero Manual Re-entry</div>
+                    <div class="svc-tablet-foot">80% Team from Social Sector</div>
+                  </div>
               </div>
             </article>
 
             <!-- Slide 3: Full-Spectrum Capability -->
-            <article class="svc-hero-slide" data-slide-index="2" aria-hidden="true">
-              <div class="row align-items-center">
-                <div class="col-lg-6 mb-4 mb-lg-0">
-                  <span class="svc-slide-kicker">
-                    <i class="fas fa-layer-group" aria-hidden="true"></i> Full-Spectrum Capability
-                  </span>
-                  <h2 class="svc-hero-title">
-                    From Small Workflow Automations to Enterprise CSR Platforms—Everything Under One Roof.
-                  </h2>
-                  <p class="svc-hero-sub">
-                    Whether you need a single automated donor receipt pipeline, an 8,000-user volunteer portal, or an on-premise AI server, we architect and manage it end-to-end.
-                  </p>
-                  <div class="svc-hero-actions">
-                    <a href="#enquire-form" class="svc-btn-amber" data-scroll-enquire>
-                      Enquire Now <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                    <a href="#why-choose-us" class="svc-btn-ghost">
-                      See How We Work
-                    </a>
-                  </div>
+            <article class="svc-slide" id="full-spectrum" data-slide-index="2" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true" inert>
+              <div class="svc-slide-copy">
+                <h2 class="svc-hero-title" data-hero-item>
+                  From Small Workflow Automations to Enterprise CSR Platforms—Everything Under One Roof.
+                </h2>
+                <p class="svc-hero-sub" data-hero-item>
+                  Whether you need a single automated donor receipt pipeline, an 8,000-user volunteer portal, or an on-premise AI server, we architect and manage it end-to-end.
+                </p>
+                <div class="svc-hero-actions" data-hero-item>
+                  <a href="#enquire-form" class="svc-btn svc-btn--amber" data-scroll-enquire>
+                    Enquire Now <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+                  </a>
+                  <a href="#why-choose-us" class="svc-btn svc-btn--ghost">See How We Work</a>
                 </div>
-                <div class="col-lg-6">
-                  <div class="svc-visual-panel">
-                    <div class="svc-arch-flow" aria-label="Single-Roof Architecture Flow Diagram">
-                      <div class="svc-arch-node">
-                        <div class="svc-arch-icon">
-                          <i class="fas fa-globe" aria-hidden="true"></i>
-                        </div>
-                        <div>
-                          <div class="font-weight-bold text-white" style="font-size: 14.5px;">1. Field Data &amp; Websites</div>
-                          <div style="font-size: 12.5px; color: #94A3B8;">80G Donation Sites &bull; KoboToolbox Surveys &bull; Volunteer Signups</div>
-                        </div>
-                      </div>
-                      <div class="svc-arch-arrow" aria-hidden="true">
-                        <i class="fas fa-arrow-down"></i>
-                      </div>
-                      <div class="svc-arch-node highlight">
-                        <div class="svc-arch-icon">
-                          <i class="fas fa-cogs" aria-hidden="true"></i>
-                        </div>
-                        <div>
-                          <div class="font-weight-bold text-white" style="font-size: 14.5px;">2. Automated Workflows</div>
-                          <div style="font-size: 12.5px; color: #FDE68A;">n8n Pipelines &bull; Auto 80G Receipts &bull; Quarterly CSR Audit Reports</div>
-                        </div>
-                      </div>
-                      <div class="svc-arch-arrow" aria-hidden="true">
-                        <i class="fas fa-arrow-down"></i>
-                      </div>
-                      <div class="svc-arch-node">
-                        <div class="svc-arch-icon">
-                          <i class="fas fa-microchip" aria-hidden="true"></i>
-                        </div>
-                        <div>
-                          <div class="font-weight-bold text-white" style="font-size: 14.5px;">3. Custom Software &amp; Local AI</div>
-                          <div style="font-size: 12.5px; color: #94A3B8;">CSR MIS Portals &bull; ERPNext &amp; CiviCRM &bull; On-Premise RAG Knowledge AI</div>
-                        </div>
-                      </div>
+              </div>
+              <div class="svc-visual" data-hero-visual>
+                <div class="svc-flow svc-band" aria-label="Single-Roof Architecture Flow Diagram">
+                  <div class="svc-tile svc-tile--light svc-flow-node">
+                    <div class="svc-flow-icon"><svg class="i" aria-hidden="true"><use href="#i-globe" /></svg></div>
+                    <div>
+                      <div class="svc-flow-title">1. Field Data &amp; Websites</div>
+                      <ul class="svc-flow-meta"><li>80G Donation Sites</li><li>KoboToolbox Surveys</li><li>Volunteer Signups</li></ul>
+                    </div>
+                  </div>
+                  <div class="svc-tile svc-tile--dark svc-flow-node is-highlight">
+                    <div class="svc-flow-icon"><svg class="i" aria-hidden="true"><use href="#i-workflow" /></svg></div>
+                    <div>
+                      <div class="svc-flow-title">2. Automated Workflows</div>
+                      <ul class="svc-flow-meta"><li>n8n Pipelines</li><li>Auto 80G Receipts</li><li>Quarterly CSR Audit Reports</li></ul>
+                    </div>
+                  </div>
+                  <div class="svc-tile svc-tile--light svc-flow-node">
+                    <div class="svc-flow-icon"><svg class="i" aria-hidden="true"><use href="#i-cpu" /></svg></div>
+                    <div>
+                      <div class="svc-flow-title">3. Custom Software &amp; Local AI</div>
+                      <ul class="svc-flow-meta"><li>CSR MIS Portals</li><li>ERPNext &amp; CiviCRM</li><li>On-Premise RAG Knowledge AI</li></ul>
                     </div>
                   </div>
                 </div>
@@ -356,77 +390,189 @@
             </article>
           </div>
 
-          <!-- Interactive Slide Tabs & Prev/Next Controls -->
-          <div class="svc-carousel-controls">
-            <div class="svc-slide-tabs" role="tablist" aria-label="Hero Carousel Slides">
-              <button
-                type="button"
-                class="svc-slide-tab is-active"
-                role="tab"
-                aria-selected="true"
-                data-slide-target="0"
-              >
-                <span>01</span> Focus on Mission
+          <!-- Slide tabs with autoplay progress + controls -->
+          <div class="svc-controls">
+            <div class="svc-tabs" role="tablist" aria-label="Hero Carousel Slides">
+              <button type="button" class="svc-tab is-active" role="tab" aria-selected="true" data-slide-target="0">
+                <span class="svc-tab-label"><span>01</span><span class="svc-tab-text">Focus on Mission</span><span class="svc-tab-short">Mission</span></span>
+                <span class="svc-tab-bar" aria-hidden="true"><span class="svc-tab-fill"></span></span>
               </button>
-              <button
-                type="button"
-                class="svc-slide-tab"
-                role="tab"
-                aria-selected="false"
-                data-slide-target="1"
-              >
-                <span>02</span> Partnership
+              <button type="button" class="svc-tab" role="tab" aria-selected="false" data-slide-target="1">
+                <span class="svc-tab-label"><span>02</span><span class="svc-tab-text">Partnership</span><span class="svc-tab-short">Partner</span></span>
+                <span class="svc-tab-bar" aria-hidden="true"><span class="svc-tab-fill"></span></span>
               </button>
-              <button
-                type="button"
-                class="svc-slide-tab"
-                role="tab"
-                aria-selected="false"
-                data-slide-target="2"
-              >
-                <span>03</span> Full-Spectrum
+              <button type="button" class="svc-tab" role="tab" aria-selected="false" data-slide-target="2">
+                <span class="svc-tab-label"><span>03</span><span class="svc-tab-text">Full-Spectrum</span><span class="svc-tab-short">Services</span></span>
+                <span class="svc-tab-bar" aria-hidden="true"><span class="svc-tab-fill"></span></span>
               </button>
             </div>
-            <div class="svc-slide-arrows">
-              <button type="button" class="svc-arrow-btn" id="svcPrevSlide" aria-label="Previous slide">
-                <i class="fas fa-chevron-left" aria-hidden="true"></i>
+            <div class="svc-arrows">
+              <button type="button" class="svc-icon-btn" id="svcPauseSlide" aria-pressed="false" aria-label="Pause slideshow">
+                <svg class="i i-pause" aria-hidden="true"><use href="#i-pause" /></svg>
+                <svg class="i i-play" aria-hidden="true"><use href="#i-play" /></svg>
               </button>
-              <button type="button" class="svc-arrow-btn" id="svcNextSlide" aria-label="Next slide">
-                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+              <button type="button" class="svc-icon-btn" id="svcPrevSlide" aria-label="Previous slide">
+                <svg class="i" aria-hidden="true"><use href="#i-chevron-left" /></svg>
+              </button>
+              <button type="button" class="svc-icon-btn" id="svcNextSlide" aria-label="Next slide">
+                <svg class="i" aria-hidden="true"><use href="#i-chevron-right" /></svg>
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Section 2: Our Services (6-Card Interactive Grid) -->
-      <section class="svc-grid-section" id="our-services" aria-labelledby="our-services-heading">
-        <div class="container">
-          <div class="text-center">
-            <span class="svc-section-eyebrow">
-              <i class="fas fa-cubes" aria-hidden="true"></i> Our Services
-            </span>
-            <h2 class="svc-section-heading" id="our-services-heading">
-              Six Specialized Capabilities Under One Roof
-            </h2>
-            <p class="svc-section-lead">
+      <!-- Organizations we have supported (infinite marquee) -->
+      <section class="svc-logos" aria-labelledby="svc-logos-heading">
+        <div class="svc-container">
+          <h2 class="svc-logos-title" id="svc-logos-heading">Organizations We Have Supported</h2>
+        </div>
+        <div class="svc-marquee" data-marquee>
+          <div class="svc-marquee-track">
+                <ul class="svc-marquee-group">
+                  <li>
+                    <a href="https://www.shgplus.in/" target="_blank" rel="noopener">
+                      <img src="images/AKRSP_Logo.jpeg" alt="AKRSP India Logo" width="48" height="48" loading="lazy" />
+                      <span>AKRSP (India), Bihar</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.soilfoundation.org.in/" target="_blank" rel="noopener">
+                      <img src="images/SOIL Foundation Logo.jpg" alt="SOIL Foundation Logo" width="48" height="48" loading="lazy" />
+                      <span>SOIL Foundation, Sirsi</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.dhwani.org.in/" target="_blank" rel="noopener">
+                      <img src="images/Dhwani Foundation Logo.jpg" alt="Dhwani Foundation Logo" width="48" height="48" loading="lazy" />
+                      <span>DHWANI Foundation, Mysuru</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.tamuku.org/" target="_blank" rel="noopener">
+                      <img src="images/tamuku.jpeg" alt="Tamuku Logo" width="48" height="48" loading="lazy" />
+                      <span>Tamuku</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.karta-initiative.org.uk/" target="_blank" rel="noopener">
+                      <img src="images/karta.jpeg" alt="The Karta Initiative Logo" width="48" height="48" loading="lazy" />
+                      <span>The Karta Initiative</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.nitiniketan.org/" target="_blank" rel="noopener">
+                      <img src="images/niti niketan.jpeg" alt="Niti Niketan Trust Logo" width="48" height="48" loading="lazy" />
+                      <span>Niti Niketan Trust</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.ecobasketconsultancy.com/" target="_blank" rel="noopener">
+                      <img src="images/eco-basket.jpeg" alt="Eco Basket Consultancy Logo" width="48" height="48" loading="lazy" />
+                      <span>Eco Basket Consultancy</span>
+                    </a>
+                  </li>
+                </ul>
+                <ul class="svc-marquee-group" aria-hidden="true">
+                  <li>
+                    <a href="https://www.shgplus.in/" target="_blank" rel="noopener" tabindex="-1">
+                      <img src="images/AKRSP_Logo.jpeg" alt="" width="48" height="48" loading="lazy" />
+                      <span>AKRSP (India), Bihar</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.soilfoundation.org.in/" target="_blank" rel="noopener" tabindex="-1">
+                      <img src="images/SOIL Foundation Logo.jpg" alt="" width="48" height="48" loading="lazy" />
+                      <span>SOIL Foundation, Sirsi</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.dhwani.org.in/" target="_blank" rel="noopener" tabindex="-1">
+                      <img src="images/Dhwani Foundation Logo.jpg" alt="" width="48" height="48" loading="lazy" />
+                      <span>DHWANI Foundation, Mysuru</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.tamuku.org/" target="_blank" rel="noopener" tabindex="-1">
+                      <img src="images/tamuku.jpeg" alt="" width="48" height="48" loading="lazy" />
+                      <span>Tamuku</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.karta-initiative.org.uk/" target="_blank" rel="noopener" tabindex="-1">
+                      <img src="images/karta.jpeg" alt="" width="48" height="48" loading="lazy" />
+                      <span>The Karta Initiative</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.nitiniketan.org/" target="_blank" rel="noopener" tabindex="-1">
+                      <img src="images/niti niketan.jpeg" alt="" width="48" height="48" loading="lazy" />
+                      <span>Niti Niketan Trust</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.ecobasketconsultancy.com/" target="_blank" rel="noopener" tabindex="-1">
+                      <img src="images/eco-basket.jpeg" alt="" width="48" height="48" loading="lazy" />
+                      <span>Eco Basket Consultancy</span>
+                    </a>
+                  </li>
+                </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Statement (words light up on scroll) + key numbers -->
+      <section class="svc-statement" aria-label="Why one partner">
+        <div class="svc-container">
+          <p class="svc-statement-text" data-scroll-words>
+            Websites, software, automation, AI, hardware and open source—one accountable team, built on open standards and owned 100% by you.
+          </p>
+          <ul class="svc-stats" data-reveal-group>
+            <li>
+              <strong data-count-to="6" data-count-inview>6</strong>
+              <span>Specialized capabilities under one roof</span>
+            </li>
+            <li>
+              <strong data-count-to="80" data-count-suffix="%" data-count-inview>80%</strong>
+              <span>Of our team comes from the social sector</span>
+            </li>
+            <li>
+              <strong data-count-to="30" data-count-suffix=" min" data-count-inview>30 min</strong>
+              <span>Free discovery call with our tech leadership</span>
+            </li>
+            <li>
+              <strong>Zero</strong>
+              <span>Vendor lock-in—your code, data and servers stay yours</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 2: Our Services -->
+      <section class="svc-section" id="our-services" aria-labelledby="our-services-heading">
+        <div class="svc-container">
+          <div class="svc-head-split" data-reveal>
+            <div>
+              <h2 class="svc-heading" id="our-services-heading">Six Specialized Capabilities Under One Roof</h2>
+            </div>
+            <p class="svc-lead">
               Every service is built around social-sector budgets, field-level realities, and long-term self-reliance—with zero vendor lock-in.
             </p>
           </div>
 
-          <div class="svc-cards-grid">
+          <div class="svc-cards" data-reveal-group>
+            <figure class="svc-tile svc-cards-art" data-tube-art>
+              <svg class="svc-tube svc-tube--v" viewBox="0 0 600 2000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="tgv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff1f10"/><stop offset="0.42" stop-color="#ff4d0c"/><stop offset="0.78" stop-color="#ff7d12"/><stop offset="1" stop-color="#ff9b1c"/></linearGradient><filter id="tsv" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter><mask id="tmv" maskUnits="userSpaceOnUse" x="-600" y="-600" width="3200" height="3200"><g class="svc-tube-under"></g></mask></defs><path class="svc-tube-path" d="M840,230 C 620,370 400,490 215,610 C 105,681 110,790 260,770 C 410,750 560,600 640,470 C 690,389 572,510 505,610 C 405,760 325,930 265,1130 C 195,1370 135,1680 60,2160" fill="none" stroke="none"/><path class="svc-tube-split" d="M840,230 C 620,370 400,490 215,610 C 105,681 110,790 260,770" fill="none" stroke="none"/><g class="svc-tube-body" data-fill="url(#tgv)" data-shadow-mask="url(#tmv)" data-shadow-filter="url(#tsv)"></g></svg>
+              <svg class="svc-tube svc-tube--h" viewBox="0 0 2000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g transform="translate(0 600) rotate(-90)"><defs><linearGradient id="tgh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff1f10"/><stop offset="0.42" stop-color="#ff4d0c"/><stop offset="0.78" stop-color="#ff7d12"/><stop offset="1" stop-color="#ff9b1c"/></linearGradient><filter id="tsh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter><mask id="tmh" maskUnits="userSpaceOnUse" x="-600" y="-600" width="3200" height="3200"><g class="svc-tube-under"></g></mask></defs><path class="svc-tube-path" d="M840,230 C 620,370 400,490 215,610 C 105,681 110,790 260,770 C 410,750 560,600 640,470 C 690,389 572,510 505,610 C 405,760 325,930 265,1130 C 195,1370 135,1680 60,2160" fill="none" stroke="none"/><path class="svc-tube-split" d="M840,230 C 620,370 400,490 215,610 C 105,681 110,790 260,770" fill="none" stroke="none"/><g class="svc-tube-body" data-fill="url(#tgh)" data-shadow-mask="url(#tmh)" data-shadow-filter="url(#tsh)"></g></g></svg>
+            </figure>
             <!-- Card a: Website Development -->
             <article class="svc-card" id="pillar-website">
               <div>
-                <div class="svc-card-icon" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                    <line x1="3" y1="9" x2="21" y2="9"></line>
-                    <circle cx="7" cy="6.5" r="0.6" fill="currentColor"></circle>
-                    <circle cx="10" cy="6.5" r="0.6" fill="currentColor"></circle>
-                    <path d="M8 14h8"></path>
-                    <path d="M8 17h5"></path>
-                  </svg>
+                <div class="svc-card-top">
+                  <div class="svc-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><use href="#ic-website" /></svg>
+                  </div>
+                  <span class="svc-card-num" aria-hidden="true">01</span>
                 </div>
                 <h3 class="svc-card-title">Website Development</h3>
                 <p class="svc-card-prop">Credible Digital Identities That Win Donor &amp; CSR Trust.</p>
@@ -435,16 +581,11 @@
                 </p>
               </div>
               <div class="svc-card-actions">
-                <button
-                  type="button"
-                  class="svc-card-btn-enquire"
-                  data-enquire-service="Website Development"
-                  data-service-slug="website-development"
-                >
+                <button type="button" class="svc-card-enquire" data-enquire-service="Website Development" data-service-slug="website-development">
                   Enquire Now
                 </button>
-                <a href="/services/website-development.html" class="svc-card-btn-explore">
-                  Explore &rarr;
+                <a href="/services/website-development.html" class="svc-card-explore">
+                  Explore <svg class="i" aria-hidden="true"><use href="#i-arrow-right" /></svg>
                 </a>
               </div>
             </article>
@@ -452,15 +593,11 @@
             <!-- Card b: Software Development -->
             <article class="svc-card" id="pillar-apps">
               <div>
-                <div class="svc-card-icon" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-                    <polyline points="8 9 6 11 8 13"></polyline>
-                    <polyline points="16 9 18 11 16 13"></polyline>
-                    <line x1="13" y1="8" x2="11" y2="14"></line>
-                    <line x1="8" y1="21" x2="16" y2="21"></line>
-                    <line x1="12" y1="17" x2="12" y2="21"></line>
-                  </svg>
+                <div class="svc-card-top">
+                  <div class="svc-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><use href="#ic-software" /></svg>
+                  </div>
+                  <span class="svc-card-num" aria-hidden="true">02</span>
                 </div>
                 <h3 class="svc-card-title">Software Development</h3>
                 <p class="svc-card-prop">Custom Portals &amp; MIS Built Around Your Exact Programs.</p>
@@ -469,16 +606,11 @@
                 </p>
               </div>
               <div class="svc-card-actions">
-                <button
-                  type="button"
-                  class="svc-card-btn-enquire"
-                  data-enquire-service="Software Development"
-                  data-service-slug="software-development"
-                >
+                <button type="button" class="svc-card-enquire" data-enquire-service="Software Development" data-service-slug="software-development">
                   Enquire Now
                 </button>
-                <a href="/services/software-development.html" class="svc-card-btn-explore">
-                  Explore &rarr;
+                <a href="/services/software-development.html" class="svc-card-explore">
+                  Explore <svg class="i" aria-hidden="true"><use href="#i-arrow-right" /></svg>
                 </a>
               </div>
             </article>
@@ -486,15 +618,11 @@
             <!-- Card c: Workflow Automation -->
             <article class="svc-card" id="pillar-automation">
               <div>
-                <div class="svc-card-icon" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="5" cy="6" r="3"></circle>
-                    <circle cx="19" cy="6" r="3"></circle>
-                    <circle cx="12" cy="18" r="3"></circle>
-                    <path d="M8 6h8"></path>
-                    <path d="M6.5 8.5l4 7"></path>
-                    <path d="M17.5 8.5l-4 7"></path>
-                  </svg>
+                <div class="svc-card-top">
+                  <div class="svc-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><use href="#ic-automation" /></svg>
+                  </div>
+                  <span class="svc-card-num" aria-hidden="true">03</span>
                 </div>
                 <h3 class="svc-card-title">Workflow Automation</h3>
                 <p class="svc-card-prop">Eliminate Repetitive Admin &amp; Manual Spreadsheet Chaos.</p>
@@ -503,16 +631,11 @@
                 </p>
               </div>
               <div class="svc-card-actions">
-                <button
-                  type="button"
-                  class="svc-card-btn-enquire"
-                  data-enquire-service="Workflow Automation"
-                  data-service-slug="workflow-automation"
-                >
+                <button type="button" class="svc-card-enquire" data-enquire-service="Workflow Automation" data-service-slug="workflow-automation">
                   Enquire Now
                 </button>
-                <a href="/services/workflow-automation.html" class="svc-card-btn-explore">
-                  Explore &rarr;
+                <a href="/services/workflow-automation.html" class="svc-card-explore">
+                  Explore <svg class="i" aria-hidden="true"><use href="#i-arrow-right" /></svg>
                 </a>
               </div>
             </article>
@@ -520,12 +643,11 @@
             <!-- Card d: AI Solutions -->
             <article class="svc-card" id="pillar-ai">
               <div>
-                <div class="svc-card-icon" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"></path>
-                    <path d="M5 18l.9 2.1L8 21l-2.1.9L5 24l-.9-2.1L2 21l2.1-.9L5 18z" transform="translate(0 -3)"></path>
-                    <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"></path>
-                  </svg>
+                <div class="svc-card-top">
+                  <div class="svc-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><use href="#ic-ai" /></svg>
+                  </div>
+                  <span class="svc-card-num" aria-hidden="true">04</span>
                 </div>
                 <h3 class="svc-card-title">AI Solutions</h3>
                 <p class="svc-card-prop">Practical, Privacy-First AI That Works on Your Data.</p>
@@ -534,16 +656,11 @@
                 </p>
               </div>
               <div class="svc-card-actions">
-                <button
-                  type="button"
-                  class="svc-card-btn-enquire"
-                  data-enquire-service="AI Solutions"
-                  data-service-slug="ai-solutions"
-                >
+                <button type="button" class="svc-card-enquire" data-enquire-service="AI Solutions" data-service-slug="ai-solutions">
                   Enquire Now
                 </button>
-                <a href="/services/ai-solutions.html" class="svc-card-btn-explore">
-                  Explore &rarr;
+                <a href="/services/ai-solutions.html" class="svc-card-explore">
+                  Explore <svg class="i" aria-hidden="true"><use href="#i-arrow-right" /></svg>
                 </a>
               </div>
             </article>
@@ -551,15 +668,11 @@
             <!-- Card e: Hardware Solutions -->
             <article class="svc-card" id="pillar-hardware">
               <div>
-                <div class="svc-card-icon" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="18" height="7" rx="2"></rect>
-                    <rect x="3" y="14" width="18" height="7" rx="2"></rect>
-                    <line x1="7" y1="6.5" x2="7.01" y2="6.5"></line>
-                    <line x1="7" y1="17.5" x2="7.01" y2="17.5"></line>
-                    <line x1="12" y1="6.5" x2="17" y2="6.5"></line>
-                    <line x1="12" y1="17.5" x2="17" y2="17.5"></line>
-                  </svg>
+                <div class="svc-card-top">
+                  <div class="svc-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><use href="#ic-hardware" /></svg>
+                  </div>
+                  <span class="svc-card-num" aria-hidden="true">05</span>
                 </div>
                 <h3 class="svc-card-title">Hardware Solutions</h3>
                 <p class="svc-card-prop">Reliable On-Premise Servers &amp; Office Infrastructure.</p>
@@ -568,16 +681,11 @@
                 </p>
               </div>
               <div class="svc-card-actions">
-                <button
-                  type="button"
-                  class="svc-card-btn-enquire"
-                  data-enquire-service="Hardware Solutions"
-                  data-service-slug="hardware-solutions"
-                >
+                <button type="button" class="svc-card-enquire" data-enquire-service="Hardware Solutions" data-service-slug="hardware-solutions">
                   Enquire Now
                 </button>
-                <a href="/services/hardware-solutions.html" class="svc-card-btn-explore">
-                  Explore &rarr;
+                <a href="/services/hardware-solutions.html" class="svc-card-explore">
+                  Explore <svg class="i" aria-hidden="true"><use href="#i-arrow-right" /></svg>
                 </a>
               </div>
             </article>
@@ -585,14 +693,11 @@
             <!-- Card f: Open Source Software Deployment -->
             <article class="svc-card" id="pillar-opensource">
               <div>
-                <div class="svc-card-icon" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="6" cy="6" r="3"></circle>
-                    <circle cx="6" cy="18" r="3"></circle>
-                    <circle cx="18" cy="12" r="3"></circle>
-                    <path d="M8.7 7.3l6.6 3.4"></path>
-                    <path d="M8.7 16.7l6.6-3.4"></path>
-                  </svg>
+                <div class="svc-card-top">
+                  <div class="svc-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><use href="#ic-opensource" /></svg>
+                  </div>
+                  <span class="svc-card-num" aria-hidden="true">06</span>
                 </div>
                 <h3 class="svc-card-title">Open Source Software Deployment</h3>
                 <p class="svc-card-prop">Enterprise Power Without Recurring License Fees.</p>
@@ -601,16 +706,11 @@
                 </p>
               </div>
               <div class="svc-card-actions">
-                <button
-                  type="button"
-                  class="svc-card-btn-enquire"
-                  data-enquire-service="Open Source Software Deployment"
-                  data-service-slug="open-source-deployment"
-                >
+                <button type="button" class="svc-card-enquire" data-enquire-service="Open Source Software Deployment" data-service-slug="open-source-deployment">
                   Enquire Now
                 </button>
-                <a href="/services/open-source-deployment.html" class="svc-card-btn-explore">
-                  Explore &rarr;
+                <a href="/services/open-source-deployment.html" class="svc-card-explore">
+                  Explore <svg class="i" aria-hidden="true"><use href="#i-arrow-right" /></svg>
                 </a>
               </div>
             </article>
@@ -618,26 +718,66 @@
         </div>
       </section>
 
-      <!-- Section 3: Why Choose Silicon Mango? (7 Core Pillars) -->
-      <section class="svc-pillars-section" id="why-choose-us" aria-labelledby="why-choose-heading">
-        <div class="container">
-          <div class="text-center">
-            <span class="svc-section-eyebrow">
-              <i class="fas fa-compass" aria-hidden="true"></i> Why Choose Silicon Mango?
-            </span>
-            <h2 class="svc-section-heading" id="why-choose-heading">
-              7 Core Pillars Built for Social-Sector Trust
-            </h2>
-            <p class="svc-section-lead">
+
+      <!-- Full-screen motto -->
+      <section class="svc-motto" aria-label="Build. Grow. Serve.">
+        <p class="svc-motto-text" data-motto>
+          <span class="svc-motto-word">Build.<svg class="svc-scribble svc-scribble--under" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 22 C 70 17, 170 15, 298 18" /><path pathLength="1" d="M10 31 C 90 25, 200 23, 296 27" /></svg></span>
+          <span class="svc-motto-word">Grow.<svg class="svc-scribble svc-scribble--circle" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M70 186 C 18 150, 6 70, 120 34 C 230 0, 380 22, 392 96 C 402 168, 270 196, 168 192 C 70 188, 20 150, 30 100 C 40 52, 120 18, 240 16 C 320 14, 370 40, 384 70 M150 196 C 200 210, 250 216, 300 230" /></svg></span>
+          <span class="svc-motto-word">Serve.<svg class="svc-scribble svc-scribble--wave" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 34 C 20 30, 40 8, 62 10 C 84 12, 86 28, 108 26 L 230 22 C 252 21, 258 34, 280 33 L 400 30" /></svg></span>
+        </p>
+      </section>
+
+      <!-- Platforms & tools ticker (speeds up with scroll velocity) -->
+      <section class="svc-ticker" aria-label="Platforms and tools we deploy">
+        <div class="svc-marquee svc-marquee--ticker svc-skew" data-marquee data-velocity>
+          <div class="svc-marquee-track">
+                <ul class="svc-marquee-group">
+                  <li>KoboToolbox<svg class="svc-ticker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></li>
+                  <li>n8n<svg class="svc-ticker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></li>
+                  <li>ERPNext<svg class="svc-ticker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></li>
+                  <li>CiviCRM<svg class="svc-ticker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></li>
+                  <li>Frappe LMS<svg class="svc-ticker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></li>
+                  <li>Invoice Ninja<svg class="svc-ticker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></li>
+                  <li>Listmonk<svg class="svc-ticker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></li>
+                  <li>Razorpay<svg class="svc-ticker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></li>
+                  <li>Raspberry Pi<svg class="svc-ticker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></li>
+                  <li>Local GPU Servers<svg class="svc-ticker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></li>
+                  <li>Private RAG AI<svg class="svc-ticker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></li>
+                </ul>
+                <ul class="svc-marquee-group" aria-hidden="true">
+                  <li>KoboToolbox<svg class="svc-ticker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></li>
+                  <li>n8n<svg class="svc-ticker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></li>
+                  <li>ERPNext<svg class="svc-ticker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></li>
+                  <li>CiviCRM<svg class="svc-ticker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></li>
+                  <li>Frappe LMS<svg class="svc-ticker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></li>
+                  <li>Invoice Ninja<svg class="svc-ticker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></li>
+                  <li>Listmonk<svg class="svc-ticker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></li>
+                  <li>Razorpay<svg class="svc-ticker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></li>
+                  <li>Raspberry Pi<svg class="svc-ticker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></li>
+                  <li>Local GPU Servers<svg class="svc-ticker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></li>
+                  <li>Private RAG AI<svg class="svc-ticker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></li>
+                </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Why Choose Silicon Mango? (7 pillars) -->
+      <section class="svc-section svc-pillars" id="why-choose-us" aria-labelledby="why-choose-heading">
+        <div class="svc-container">
+          <div class="svc-head-split" data-reveal>
+            <div>
+              <h2 class="svc-heading" id="why-choose-heading">7 Core Pillars Built for Social-Sector Trust</h2>
+            </div>
+            <p class="svc-lead">
               We bridge grassroots realities with disciplined engineering so your technology stays affordable, reliable, and 100% under your ownership.
             </p>
           </div>
 
-          <div class="svc-bento-grid">
+          <div class="svc-bento" data-reveal-group>
             <!-- Pillar 1 -->
-            <article class="svc-pillar-card">
+            <article class="svc-pillar">
               <div class="svc-pillar-icon" aria-hidden="true">
-                <!-- Intersecting bridge / heart-and-code node icon -->
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 21s-6.5-4.3-8.5-8.2C2 9.8 3.6 6 7 6c1.9 0 3.3 1 5 2.7C13.7 7 15.1 6 17 6c3.4 0 5 3.8 3.5 6.8C18.5 16.7 12 21 12 21z"></path>
                   <polyline points="9.5 12 8 13.5 9.5 15"></polyline>
@@ -651,9 +791,8 @@
             </article>
 
             <!-- Pillar 2 -->
-            <article class="svc-pillar-card">
+            <article class="svc-pillar">
               <div class="svc-pillar-icon" aria-hidden="true">
-                <!-- Shielded rupee / value-growth icon -->
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"></path>
                   <path d="M9 9h6"></path>
@@ -668,9 +807,8 @@
             </article>
 
             <!-- Pillar 3 -->
-            <article class="svc-pillar-card">
+            <article class="svc-pillar">
               <div class="svc-pillar-icon" aria-hidden="true">
-                <!-- Collaborative compass icon -->
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="9"></circle>
                   <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"></polygon>
@@ -683,9 +821,8 @@
             </article>
 
             <!-- Pillar 4 -->
-            <article class="svc-pillar-card">
+            <article class="svc-pillar">
               <div class="svc-pillar-icon" aria-hidden="true">
-                <!-- Unified layered stack / single roof icon -->
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M3 10l9-6 9 6"></path>
                   <path d="M6 13.5l6 3.5 6-3.5"></path>
@@ -699,9 +836,8 @@
             </article>
 
             <!-- Pillar 5 -->
-            <article class="svc-pillar-card">
+            <article class="svc-pillar">
               <div class="svc-pillar-icon" aria-hidden="true">
-                <!-- Lightning-bolt precision icon -->
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2"></polygon>
                 </svg>
@@ -713,9 +849,8 @@
             </article>
 
             <!-- Pillar 6 -->
-            <article class="svc-pillar-card">
+            <article class="svc-pillar">
               <div class="svc-pillar-icon" aria-hidden="true">
-                <!-- Clear blueprint document / open glass cube icon -->
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
                   <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
@@ -728,20 +863,16 @@
               </p>
             </article>
 
-            <!-- Pillar 7 (Featured Highlight): No Vendor Lock-In by Philosophy -->
-            <article class="svc-pillar-card svc-pillar-featured">
+            <!-- Pillar 7 (Featured): No Vendor Lock-In by Philosophy -->
+            <article class="svc-pillar svc-pillar--featured">
               <div class="svc-pillar-icon" aria-hidden="true">
-                <!-- Unlocked padlock / open-source ownership icon -->
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="3" y="11" width="18" height="10" rx="2"></rect>
-                  <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+                  <path class="svc-lock-shackle" d="M7 11V7a5 5 0 0 1 9.9-1"></path>
                   <circle cx="12" cy="16" r="1"></circle>
                 </svg>
               </div>
-              <div class="flex-grow-1">
-                <span class="svc-lockin-badge">
-                  <i class="fas fa-unlock-alt" aria-hidden="true"></i> Core Philosophy Guarantee
-                </span>
+              <div>
                 <h3 class="svc-pillar-title">No Vendor Lock-In by Philosophy</h3>
                 <p class="svc-pillar-copy">
                   Your code, your data, your servers, and your domains belong 100% to you. We build on open standards, document every deployment, and train your internal team—so you stay with us because you want to, never because you are trapped.
@@ -752,86 +883,38 @@
         </div>
       </section>
 
-      <!-- Section 4: Dual Conversion Zone (60% Form / 40% Discovery Call Card) -->
-      <section class="svc-conversion-section" id="conversion-zone" aria-labelledby="conversion-heading">
-        <div class="container">
-          <div class="svc-conversion-grid">
-            <!-- Left Column (60%): Project Enquiry Form (#enquire-form) -->
+      <!-- Section 4: Dual Conversion Zone (form + discovery call) -->
+      <section class="svc-section" id="conversion-zone" aria-labelledby="conversion-heading">
+        <div class="svc-container">
+          <div class="svc-convert-grid" data-reveal-group>
+            <!-- Project Enquiry Form (#enquire-form) -->
             <div class="svc-form-card" id="enquire-form">
-              <span class="svc-section-eyebrow">
-                <i class="fas fa-paper-plane" aria-hidden="true"></i> Start a Conversation
-              </span>
-              <h2 class="svc-section-heading mb-2" id="conversion-heading" style="font-size: 1.75rem;">
-                Tell Us About Your Requirement
-              </h2>
-              <p class="text-muted mb-4" style="font-size: 0.96rem;">
+              <h2 class="svc-heading" id="conversion-heading">Tell Us About Your Requirement</h2>
+              <p class="svc-form-intro">
                 Share a few details below. Our team will review your needs and respond within 1 business day with clear next steps.
               </p>
 
               <form id="svcEnquiryForm" novalidate>
-                <div class="row">
-                  <div class="col-md-6 form-group">
-                    <label for="enqName" class="svc-form-label">
-                      Your Name <span class="text-danger">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      class="form-control svc-form-control"
-                      id="enqName"
-                      name="name"
-                      placeholder="e.g., Ananya Kulkarni"
-                      required
-                    />
+                <div class="svc-form-grid">
+                  <div>
+                    <label for="enqName" class="svc-label">Your Name <span class="req" aria-hidden="true">*</span></label>
+                    <input type="text" class="svc-input" id="enqName" name="name" placeholder="e.g., Ananya Kulkarni" autocomplete="name" required />
                   </div>
-                  <div class="col-md-6 form-group">
-                    <label for="enqEmail" class="svc-form-label">
-                      Work Email <span class="text-danger">*</span>
-                    </label>
-                    <input
-                      type="email"
-                      class="form-control svc-form-control"
-                      id="enqEmail"
-                      name="email"
-                      placeholder="name@organization.org"
-                      required
-                    />
+                  <div>
+                    <label for="enqEmail" class="svc-label">Work Email <span class="req" aria-hidden="true">*</span></label>
+                    <input type="email" class="svc-input" id="enqEmail" name="email" placeholder="name@organization.org" autocomplete="email" required />
                   </div>
-                </div>
-
-                <div class="row">
-                  <div class="col-md-6 form-group">
-                    <label for="enqPhone" class="svc-form-label">
-                      Phone / WhatsApp Number <span class="text-danger">*</span>
-                    </label>
-                    <input
-                      type="tel"
-                      class="form-control svc-form-control"
-                      id="enqPhone"
-                      name="phone"
-                      value="+91 "
-                      placeholder="+91 98XXXXXXXX"
-                      required
-                    />
+                  <div>
+                    <label for="enqPhone" class="svc-label">Phone / WhatsApp Number <span class="req" aria-hidden="true">*</span></label>
+                    <input type="tel" class="svc-input" id="enqPhone" name="phone" value="+91 " placeholder="+91 98XXXXXXXX" autocomplete="tel" required />
                   </div>
-                  <div class="col-md-6 form-group">
-                    <label for="enqOrg" class="svc-form-label">
-                      Organization Name <span class="text-danger">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      class="form-control svc-form-control"
-                      id="enqOrg"
-                      name="organization"
-                      placeholder="e.g., Gramin Vikas Foundation"
-                      required
-                    />
+                  <div>
+                    <label for="enqOrg" class="svc-label">Organization Name <span class="req" aria-hidden="true">*</span></label>
+                    <input type="text" class="svc-input" id="enqOrg" name="organization" placeholder="e.g., Gramin Vikas Foundation" autocomplete="organization" required />
                   </div>
-                </div>
-
-                <div class="row">
-                  <div class="col-md-6 form-group">
-                    <label for="enqOrgType" class="svc-form-label">Organization Type</label>
-                    <select class="custom-select svc-form-control" id="enqOrgType" name="organizationType">
+                  <div>
+                    <label for="enqOrgType" class="svc-label">Organization Type</label>
+                    <select class="svc-input" id="enqOrgType" name="organizationType">
                       <option value="NGO / Non-Profit">NGO / Non-Profit</option>
                       <option value="Corporate CSR">Corporate CSR</option>
                       <option value="Foundation / Trust">Foundation / Trust</option>
@@ -839,9 +922,9 @@
                       <option value="Educational Institution">Educational Institution</option>
                     </select>
                   </div>
-                  <div class="col-md-6 form-group">
-                    <label for="enqService" class="svc-form-label">Service Interested In</label>
-                    <select class="custom-select svc-form-control" id="enqService" name="service">
+                  <div>
+                    <label for="enqService" class="svc-label">Service Interested In</label>
+                    <select class="svc-input" id="enqService" name="service">
                       <option value="Website Development">Website Development</option>
                       <option value="Software Development">Software Development</option>
                       <option value="Workflow Automation">Workflow Automation</option>
@@ -851,77 +934,64 @@
                       <option value="Multiple / End-to-End Tech">Multiple / End-to-End Tech</option>
                     </select>
                   </div>
+                  <div class="svc-field--full">
+                    <label for="enqDescription" class="svc-label">Brief Project Description / Challenge</label>
+                    <textarea
+                      class="svc-input"
+                      id="enqDescription"
+                      name="description"
+                      rows="4"
+                      placeholder="Tell us what manual process you want to simplify, or what portal/system you are planning..."
+                    ></textarea>
+                  </div>
                 </div>
 
-                <div class="form-group mb-4">
-                  <label for="enqDescription" class="svc-form-label">
-                    Brief Project Description / Challenge
-                  </label>
-                  <textarea
-                    class="form-control svc-form-control"
-                    id="enqDescription"
-                    name="description"
-                    rows="4"
-                    placeholder="Tell us what manual process you want to simplify, or what portal/system you are planning..."
-                  ></textarea>
+                <div id="enqAlert" class="svc-alert" role="alert" hidden></div>
+
+                <div class="svc-form-footer">
+                  <button type="submit" class="svc-btn svc-btn--dark svc-btn--block">
+                    Submit Enquiry <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+                  </button>
+                  <p class="svc-trust-note">
+                    <svg class="i" aria-hidden="true"><use href="#i-shield-check" /></svg>
+                    100% confidential. No spam, no aggressive sales calls.
+                  </p>
                 </div>
-
-                <div id="enqAlert" class="alert d-none mb-3" role="alert"></div>
-
-                <button type="submit" class="svc-submit-btn">
-                  Submit Enquiry <i class="fas fa-arrow-right ml-2" aria-hidden="true"></i>
-                </button>
-                <p class="svc-trust-note">
-                  <i class="fas fa-shield-alt text-success mr-1" aria-hidden="true"></i>
-                  100% confidential. No spam, no aggressive sales calls.
-                </p>
               </form>
             </div>
 
-            <!-- Right Column (40%): Discovery Call Card -->
-            <aside class="svc-discovery-card" id="discovery-call" aria-label="Discovery Call Option">
+            <!-- Discovery Call Card -->
+            <aside class="svc-discovery" id="discovery-call" aria-label="Discovery Call Option">
               <div>
-                <span class="svc-slide-kicker mb-3">
-                  <i class="fas fa-video" aria-hidden="true"></i> Free 30-Min Consultation
-                </span>
-                <h2 class="font-weight-bold text-white mb-3" style="font-size: 1.65rem; line-height: 1.25;">
-                  Not Sure Where to Start? Let’s Map It Out Together.
-                </h2>
-                <p style="color: #CBD5E1; font-size: 0.95rem; line-height: 1.65; margin-bottom: 22px;">
+                <h2 class="svc-discovery-title">Not Sure Where to Start? Let’s Map It Out Together.</h2>
+                <p class="svc-discovery-copy">
                   You don’t need a technical specification document to talk to us. Book a free 30-minute Discovery Call directly with our tech leadership. We’ll audit your current bottlenecks, suggest practical quick wins, and recommend the most cost-effective roadmap—even if you don’t hire us.
                 </p>
 
-                <div class="mb-2 font-weight-bold text-warning" style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.6px;">
-                  What We Cover in 30 Minutes:
-                </div>
-                <ul class="svc-discovery-checklist">
+                <p class="svc-discovery-sub">What We Cover in 30 Minutes:</p>
+                <ul class="svc-checklist">
                   <li>
-                    <i class="fas fa-check-circle" aria-hidden="true"></i>
+                    <svg class="i" aria-hidden="true"><use href="#i-check-circle" /></svg>
                     <span>Identifying manual workflows costing your team hours every week</span>
                   </li>
                   <li>
-                    <i class="fas fa-check-circle" aria-hidden="true"></i>
+                    <svg class="i" aria-hidden="true"><use href="#i-check-circle" /></svg>
                     <span>Choosing between ready open-source tools vs. custom software</span>
                   </li>
                   <li>
-                    <i class="fas fa-check-circle" aria-hidden="true"></i>
+                    <svg class="i" aria-hidden="true"><use href="#i-check-circle" /></svg>
                     <span>Ballpark budget and realistic timeline estimation</span>
                   </li>
                 </ul>
               </div>
 
               <div>
-                <button
-                  type="button"
-                  class="svc-discovery-btn"
-                  data-toggle="modal"
-                  data-target="#discoveryCallModal"
-                >
-                  <i class="fas fa-calendar-alt" aria-hidden="true"></i> Book a Discovery Call
+                <button type="button" class="svc-btn svc-btn--amber svc-btn--block" data-open-discovery>
+                  <svg class="i" aria-hidden="true"><use href="#i-calendar" /></svg> Book a Discovery Call
                 </button>
-                <div class="text-center mt-3" style="font-size: 12.5px; color: #94A3B8;">
-                  Direct WhatsApp / Call: <a href="tel:+919503633029" class="text-white font-weight-bold">+91 9503633029</a>
-                </div>
+                <p class="svc-discovery-contact">
+                  Direct WhatsApp / Call: <a href="tel:+919503633029">+91 9503633029</a>
+                </p>
               </div>
             </aside>
           </div>
@@ -929,29 +999,29 @@
       </section>
     </main>
 
-    <!-- Section 5: 4-Column Dark Footer (#0B1915) -->
+    <!-- Footer -->
     <footer class="svc-footer">
-      <div class="container">
-        <div class="row">
-          <!-- Column 1: Brand & Mission -->
-          <div class="col-lg-4 col-md-6 mb-4">
-            <div class="d-flex align-items-center mb-3">
-              <img src="images/logo 1.png" alt="Silicon Mango Logo" height="44" class="mr-2" />
-              <span class="text-white font-weight-bold h5 mb-0">Silicon Mango</span>
+      <div class="svc-container">
+        <div class="svc-footer-grid">
+          <!-- Brand & Mission -->
+          <div>
+            <div class="svc-footer-brand">
+              <img src="images/logo 1.png" alt="Silicon Mango Logo" width="44" height="44" loading="lazy" />
+              <span>Silicon Mango</span>
             </div>
-            <p class="mb-3" style="line-height: 1.65; color: #CBD5E1; font-size: 13.5px;">
+            <p>
               End-to-end websites, custom software, workflow automation, local AI, and open-source infrastructure for non-profits, CSR teams, and purpose-driven businesses.
             </p>
-            <p class="mb-0" style="font-size: 13px; color: #94A3B8;">
-              <i class="fas fa-map-marker-alt text-warning mr-2" aria-hidden="true"></i>
-              Pune, Maharashtra, India (Serving organizations across India &amp; globally)
+            <p class="svc-footer-loc">
+              <svg class="i" aria-hidden="true"><use href="#i-map-pin" /></svg>
+              <span>Pune, Maharashtra, India (Serving organizations across India &amp; globally)</span>
             </p>
           </div>
 
-          <!-- Column 2: Services -->
-          <div class="col-lg-3 col-md-6 mb-4">
-            <h6 class="footer-heading">Services</h6>
-            <ul class="footer-links">
+          <!-- Services -->
+          <div>
+            <h2 class="svc-footer-heading">Services</h2>
+            <ul class="svc-footer-links">
               <li><a href="/services/website-development.html">Website Development</a></li>
               <li><a href="/services/software-development.html">Software Development</a></li>
               <li><a href="/services/workflow-automation.html">Workflow Automation</a></li>
@@ -961,10 +1031,10 @@
             </ul>
           </div>
 
-          <!-- Column 3: Company & Initiatives -->
-          <div class="col-lg-2 col-md-6 mb-4">
-            <h6 class="footer-heading">Company &amp; Initiatives</h6>
-            <ul class="footer-links">
+          <!-- Company & Initiatives -->
+          <div>
+            <h2 class="svc-footer-heading">Company &amp; Initiatives</h2>
+            <ul class="svc-footer-links">
               <li><a href="about.html">About Silicon Mango</a></li>
               <li><a href="https://academy.siliconmango.in" target="_blank" rel="noopener">Silicon Mango Academy</a></li>
               <li><a href="#why-choose-us">Our Approach (Zero Lock-In)</a></li>
@@ -973,382 +1043,93 @@
             </ul>
           </div>
 
-          <!-- Column 4: Direct Contact -->
-          <div class="col-lg-3 col-md-6 mb-4">
-            <h6 class="footer-heading">Direct Contact</h6>
-            <div class="footer-contact-item">
-              <i class="fas fa-envelope" aria-hidden="true"></i>
+          <!-- Direct Contact -->
+          <div>
+            <h2 class="svc-footer-heading">Direct Contact</h2>
+            <div class="svc-footer-contact">
+              <svg class="i" aria-hidden="true"><use href="#i-mail" /></svg>
               <a href="mailto:mayur@siliconmango.com">mayur@siliconmango.com</a>
             </div>
-            <div class="footer-contact-item">
-              <i class="fas fa-globe" aria-hidden="true"></i>
+            <div class="svc-footer-contact">
+              <svg class="i" aria-hidden="true"><use href="#i-globe" /></svg>
               <a href="https://www.siliconmango.com" target="_blank" rel="noopener">www.siliconmango.com</a>
             </div>
-            <div class="footer-contact-item">
-              <i class="fas fa-phone-alt" aria-hidden="true"></i>
+            <div class="svc-footer-contact">
+              <svg class="i" aria-hidden="true"><use href="#i-phone" /></svg>
               <a href="tel:+919503633029">+91 9503633029</a>
             </div>
-            <div class="d-flex mt-3" style="gap: 10px;">
-              <a
-                href="https://www.linkedin.com/company/silicon-mango"
-                target="_blank"
-                rel="noopener"
-                class="social-icon-btn"
-                aria-label="Silicon Mango on LinkedIn"
-              >
-                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+            <div class="svc-socials">
+              <a href="https://www.linkedin.com/company/silicon-mango" target="_blank" rel="noopener" class="svc-social" aria-label="Silicon Mango on LinkedIn">
+                <svg class="i" aria-hidden="true"><use href="#i-linkedin" /></svg>
               </a>
-              <a
-                href="https://github.com/siliconmango"
-                target="_blank"
-                rel="noopener"
-                class="social-icon-btn"
-                aria-label="Silicon Mango on GitHub"
-              >
-                <i class="fab fa-github" aria-hidden="true"></i>
+              <a href="https://github.com/siliconmango" target="_blank" rel="noopener" class="svc-social" aria-label="Silicon Mango on GitHub">
+                <svg class="i" aria-hidden="true"><use href="#i-github" /></svg>
               </a>
-              <a
-                href="https://www.youtube.com/@siliconmango"
-                target="_blank"
-                rel="noopener"
-                class="social-icon-btn"
-                aria-label="Silicon Mango on YouTube"
-              >
-                <i class="fab fa-youtube" aria-hidden="true"></i>
+              <a href="https://www.youtube.com/@siliconmango" target="_blank" rel="noopener" class="svc-social" aria-label="Silicon Mango on YouTube">
+                <svg class="i" aria-hidden="true"><use href="#i-youtube" /></svg>
               </a>
             </div>
           </div>
         </div>
 
-        <div class="footer-bottom-bar">
-          <div class="row align-items-center">
-            <div class="col-12 text-center">
-              <p class="small mb-0" style="color: #94A3B8;">
-                &copy; 2026 Silicon Mango. All Rights Reserved. | Built with Open Standards &amp; Zero Vendor Lock-In.
-              </p>
-            </div>
-          </div>
+        <div class="svc-wordmark" aria-hidden="true"><span>Silicon</span> <span>Mango</span></div>
+
+        <div class="svc-footer-bottom">
+          &copy; 2026 Silicon Mango. All Rights Reserved. | Built with Open Standards &amp; Zero Vendor Lock-In.
         </div>
       </div>
     </footer>
 
-    <!-- Quick Slot-Picker Modal for Discovery Call -->
-    <div
-      class="modal fade"
-      id="discoveryCallModal"
-      tabindex="-1"
-      role="dialog"
-      aria-labelledby="discoveryCallModalTitle"
-      aria-hidden="true"
-    >
-      <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content" style="border-radius: 18px; border: 1px solid #E2E8F0; overflow: hidden;">
-          <div class="modal-header text-white" style="background: #0F2922; border-bottom: none; padding: 20px 24px;">
-            <div>
-              <h5 class="modal-title font-weight-bold" id="discoveryCallModalTitle">
-                Book Your Free 30-Minute Discovery Call
-              </h5>
-              <small style="color: #A7F3D0;">Pick a preferred window and we will send a calendar invite.</small>
-            </div>
-            <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
-              <span aria-hidden="true">&times;</span>
-            </button>
-          </div>
-          <div class="modal-body p-4">
-            <form id="discoverySlotForm">
-              <div class="form-group">
-                <label for="slotName" class="svc-form-label">Your Name &amp; Organization <span class="text-danger">*</span></label>
-                <input
-                  type="text"
-                  class="form-control svc-form-control"
-                  id="slotName"
-                  placeholder="e.g., Rohan Deshmukh — Sahyadri Trust"
-                  required
-                />
-              </div>
-              <div class="form-group">
-                <label for="slotEmail" class="svc-form-label">Work Email <span class="text-danger">*</span></label>
-                <input
-                  type="email"
-                  class="form-control svc-form-control"
-                  id="slotEmail"
-                  placeholder="rohan@organization.org"
-                  required
-                />
-              </div>
-              <div class="row">
-                <div class="col-md-6 form-group">
-                  <label for="slotDay" class="svc-form-label">Preferred Day</label>
-                  <select class="custom-select svc-form-control" id="slotDay">
-                    <option value="Next Available Weekday">Next Available Weekday</option>
-                    <option value="Monday">Monday</option>
-                    <option value="Tuesday">Tuesday</option>
-                    <option value="Wednesday">Wednesday</option>
-                    <option value="Thursday">Thursday</option>
-                    <option value="Friday">Friday</option>
-                  </select>
-                </div>
-                <div class="col-md-6 form-group">
-                  <label for="slotTime" class="svc-form-label">Preferred Slot (IST)</label>
-                  <select class="custom-select svc-form-control" id="slotTime">
-                    <option value="11:00 AM - 11:30 AM IST">11:00 AM - 11:30 AM IST</option>
-                    <option value="02:30 PM - 03:00 PM IST">02:30 PM - 03:00 PM IST</option>
-                    <option value="04:30 PM - 05:00 PM IST">04:30 PM - 05:00 PM IST</option>
-                  </select>
-                </div>
-              </div>
-              <div id="slotStatus" class="alert d-none mb-3" role="alert"></div>
-              <button type="submit" class="svc-submit-btn">
-                Confirm Discovery Call Slot
-              </button>
-            </form>
-          </div>
+    <!-- Discovery Call slot picker (native dialog: focus trap + Esc built in) -->
+    <dialog class="svc-dialog" id="discoveryCallModal" aria-labelledby="discoveryCallModalTitle">
+      <div class="svc-dialog-head">
+        <div>
+          <h2 id="discoveryCallModalTitle">Book Your Free 30-Minute Discovery Call</h2>
+          <p>Pick a preferred window and we will send a calendar invite.</p>
         </div>
+        <button type="button" class="svc-icon-btn svc-dialog-close" data-close-dialog aria-label="Close">
+          <svg class="i" aria-hidden="true"><use href="#i-x" /></svg>
+        </button>
       </div>
-    </div>
+      <div class="svc-dialog-body">
+        <form id="discoverySlotForm" novalidate>
+          <div class="svc-form-grid">
+            <div class="svc-field--full">
+              <label for="slotName" class="svc-label">Your Name &amp; Organization <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" class="svc-input" id="slotName" placeholder="e.g., Rohan Deshmukh — Sahyadri Trust" required />
+            </div>
+            <div class="svc-field--full">
+              <label for="slotEmail" class="svc-label">Work Email <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" class="svc-input" id="slotEmail" placeholder="rohan@organization.org" autocomplete="email" required />
+            </div>
+            <div>
+              <label for="slotDay" class="svc-label">Preferred Day</label>
+              <select class="svc-input" id="slotDay">
+                <option value="Next Available Weekday">Next Available Weekday</option>
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+              </select>
+            </div>
+            <div>
+              <label for="slotTime" class="svc-label">Preferred Slot (IST)</label>
+              <select class="svc-input" id="slotTime">
+                <option value="11:00 AM - 11:30 AM IST">11:00 AM - 11:30 AM IST</option>
+                <option value="02:30 PM - 03:00 PM IST">02:30 PM - 03:00 PM IST</option>
+                <option value="04:30 PM - 05:00 PM IST">04:30 PM - 05:00 PM IST</option>
+              </select>
+            </div>
+          </div>
+          <div id="slotStatus" class="svc-alert" role="alert" hidden></div>
+          <button type="submit" class="svc-btn svc-btn--dark svc-btn--block">Confirm Discovery Call Slot</button>
+        </form>
+      </div>
+    </dialog>
 
-    <!-- Scripts -->
-    <script
-      src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
-      integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-ho+j7jyWK8fNQe+A12Hb8AhRq26LrZ/JpcUGGOn+Y7RsweNrtN/tE3MoK7ZeZDyx"
-      crossorigin="anonymous"
-    ></script>
-
-    <script>
-      (function () {
-        // 1. 3-Slide Hero Carousel
-        var carousel = document.getElementById("svcHeroCarousel");
-        if (carousel) {
-          var slides = Array.prototype.slice.call(carousel.querySelectorAll(".svc-hero-slide"));
-          var tabs = Array.prototype.slice.call(carousel.querySelectorAll(".svc-slide-tab"));
-          var prevBtn = document.getElementById("svcPrevSlide");
-          var nextBtn = document.getElementById("svcNextSlide");
-          var currentIndex = 0;
-          var autoTimer = null;
-
-          function showSlide(index) {
-            currentIndex = (index + slides.length) % slides.length;
-            slides.forEach(function (slide, idx) {
-              var active = idx === currentIndex;
-              slide.classList.toggle("is-active", active);
-              slide.setAttribute("aria-hidden", active ? "false" : "true");
-            });
-            tabs.forEach(function (tab, idx) {
-              var active = idx === currentIndex;
-              tab.classList.toggle("is-active", active);
-              tab.setAttribute("aria-selected", active ? "true" : "false");
-            });
-          }
-
-          function startAuto() {
-            stopAuto();
-            autoTimer = window.setInterval(function () {
-              showSlide(currentIndex + 1);
-            }, 8000);
-          }
-
-          function stopAuto() {
-            if (autoTimer) {
-              window.clearInterval(autoTimer);
-              autoTimer = null;
-            }
-          }
-
-          tabs.forEach(function (tab) {
-            tab.addEventListener("click", function () {
-              var target = parseInt(tab.getAttribute("data-slide-target"), 10);
-              showSlide(target);
-              startAuto();
-            });
-          });
-
-          if (prevBtn) {
-            prevBtn.addEventListener("click", function () {
-              showSlide(currentIndex - 1);
-              startAuto();
-            });
-          }
-          if (nextBtn) {
-            nextBtn.addEventListener("click", function () {
-              showSlide(currentIndex + 1);
-              startAuto();
-            });
-          }
-
-          carousel.addEventListener("mouseenter", stopAuto);
-          carousel.addEventListener("mouseleave", startAuto);
-          startAuto();
-        }
-
-        // 2. Service Context Pre-Filling (?service=slug & card Enquire Now buttons)
-        var serviceSlugMap = {
-          "website-development": "Website Development",
-          "software-development": "Software Development",
-          "workflow-automation": "Workflow Automation",
-          "ai-solutions": "AI Solutions",
-          "hardware-solutions": "Hardware Solutions",
-          "open-source-deployment": "Open Source Software Deployment",
-          "multiple": "Multiple / End-to-End Tech"
-        };
-
-        var serviceSelect = document.getElementById("enqService");
-        var formCard = document.getElementById("enquire-form");
-
-        function scrollToEnquiryForm(preselectName, slug) {
-          if (serviceSelect && preselectName) {
-            serviceSelect.value = preselectName;
-          }
-          if (slug && window.history && window.history.replaceState) {
-            var newUrl = window.location.pathname + "?service=" + encodeURIComponent(slug) + "#enquire-form";
-            window.history.replaceState(null, "", newUrl);
-          }
-          if (formCard) {
-            formCard.scrollIntoView({ behavior: "smooth", block: "start" });
-            formCard.classList.add("is-highlighted");
-            window.setTimeout(function () {
-              formCard.classList.remove("is-highlighted");
-            }, 1800);
-            var nameField = document.getElementById("enqName");
-            if (nameField) {
-              window.setTimeout(function () {
-                nameField.focus({ preventScroll: true });
-              }, 450);
-            }
-          }
-        }
-
-        var cardEnquireBtns = document.querySelectorAll("[data-enquire-service]");
-        Array.prototype.forEach.call(cardEnquireBtns, function (btn) {
-          btn.addEventListener("click", function () {
-            var serviceName = btn.getAttribute("data-enquire-service");
-            var slug = btn.getAttribute("data-service-slug");
-            scrollToEnquiryForm(serviceName, slug);
-          });
-        });
-
-        var genericEnquireLinks = document.querySelectorAll("[data-scroll-enquire]");
-        Array.prototype.forEach.call(genericEnquireLinks, function (link) {
-          link.addEventListener("click", function (e) {
-            if (formCard) {
-              e.preventDefault();
-              scrollToEnquiryForm(null, null);
-            }
-          });
-        });
-
-        // Apply ?service= on initial load
-        try {
-          var params = new URLSearchParams(window.location.search);
-          var queryService = params.get("service");
-          if (queryService && serviceSelect) {
-            var normalized = queryService.trim().toLowerCase();
-            if (serviceSlugMap[normalized]) {
-              serviceSelect.value = serviceSlugMap[normalized];
-            } else {
-              Array.prototype.forEach.call(serviceSelect.options, function (opt) {
-                if (opt.value.toLowerCase() === normalized) {
-                  serviceSelect.value = opt.value;
-                }
-              });
-            }
-            if (window.location.hash === "#enquire-form" && formCard) {
-              window.setTimeout(function () {
-                formCard.scrollIntoView({ behavior: "smooth", block: "start" });
-              }, 200);
-            }
-          }
-        } catch (err) {}
-
-        // 3. Project Enquiry Form Submission with Mailto & WhatsApp Direct Dispatch
-        var enquiryForm = document.getElementById("svcEnquiryForm");
-        var enqAlert = document.getElementById("enqAlert");
-        if (enquiryForm && enqAlert) {
-          enquiryForm.addEventListener("submit", function (e) {
-            e.preventDefault();
-            var name = document.getElementById("enqName").value.trim();
-            var email = document.getElementById("enqEmail").value.trim();
-            var phone = document.getElementById("enqPhone").value.trim();
-            var org = document.getElementById("enqOrg").value.trim();
-            var orgType = document.getElementById("enqOrgType").value;
-            var service = document.getElementById("enqService").value;
-            var desc = document.getElementById("enqDescription").value.trim();
-
-            if (!name || !email || !phone || phone === "+91" || !org) {
-              enqAlert.className = "alert alert-warning mb-3";
-              enqAlert.textContent = "Please complete all required fields (Name, Work Email, Phone/WhatsApp, and Organization Name).";
-              enqAlert.classList.remove("d-none");
-              return;
-            }
-
-            var subject = encodeURIComponent("[Services Enquiry] " + service + " — " + org);
-            var bodyText =
-              "Name: " + name + "\n" +
-              "Work Email: " + email + "\n" +
-              "Phone / WhatsApp: " + phone + "\n" +
-              "Organization: " + org + " (" + orgType + ")\n" +
-              "Service Interested In: " + service + "\n\n" +
-              "Project Description:\n" + (desc || "Not specified");
-            var mailtoHref = "mailto:mayur@siliconmango.com?subject=" + subject + "&body=" + encodeURIComponent(bodyText);
-            var waHref = "https://wa.me/919503633029?text=" + encodeURIComponent("Hi Silicon Mango, I'm submitting a service enquiry:\n" + bodyText);
-
-            enqAlert.className = "alert alert-success mb-3";
-            enqAlert.innerHTML =
-              "<strong>Thank you, " + name.replace(/</g, "&lt;") + "!</strong> Your enquiry for <strong>" + service.replace(/</g, "&lt;") + "</strong> is ready to send.<br>" +
-              "<span class=\"d-inline-block mt-2\">" +
-              "<a href=\"" + mailtoHref + "\" class=\"btn btn-sm btn-dark mr-2\">Send via Email</a>" +
-              "<a href=\"" + waHref + "\" target=\"_blank\" rel=\"noopener\" class=\"btn btn-sm btn-success\">Send via WhatsApp</a>" +
-              "</span>";
-            enqAlert.classList.remove("d-none");
-          });
-        }
-
-        // 4. Discovery Call Slot Picker Modal Form
-        var slotForm = document.getElementById("discoverySlotForm");
-        var slotStatus = document.getElementById("slotStatus");
-        if (slotForm && slotStatus) {
-          slotForm.addEventListener("submit", function (e) {
-            e.preventDefault();
-            var slotName = document.getElementById("slotName").value.trim();
-            var slotEmail = document.getElementById("slotEmail").value.trim();
-            var slotDay = document.getElementById("slotDay").value;
-            var slotTime = document.getElementById("slotTime").value;
-
-            if (!slotName || !slotEmail) {
-              slotStatus.className = "alert alert-warning mb-3";
-              slotStatus.textContent = "Please enter your name/organization and work email.";
-              slotStatus.classList.remove("d-none");
-              return;
-            }
-
-            var slotMsg =
-              "Discovery Call Request\n" +
-              "Name & Org: " + slotName + "\n" +
-              "Email: " + slotEmail + "\n" +
-              "Preferred Slot: " + slotDay + " at " + slotTime;
-            var slotMailto =
-              "mailto:mayur@siliconmango.com?subject=" +
-              encodeURIComponent("Discovery Call Request — " + slotName) +
-              "&body=" +
-              encodeURIComponent(slotMsg);
-            var slotWa =
-              "https://wa.me/919503633029?text=" + encodeURIComponent("Hi Silicon Mango, I'd like to book a 30-min Discovery Call:\n" + slotMsg);
-
-            slotStatus.className = "alert alert-success mb-3";
-            slotStatus.innerHTML =
-              "<strong>Slot reserved:</strong> " + slotDay + ", " + slotTime + ". Confirm directly:<br>" +
-              "<span class=\"d-inline-block mt-2\">" +
-              "<a href=\"" + slotMailto + "\" class=\"btn btn-sm btn-dark mr-2\">Send Calendar Request</a>" +
-              "<a href=\"" + slotWa + "\" target=\"_blank\" rel=\"noopener\" class=\"btn btn-sm btn-success\">Confirm on WhatsApp</a>" +
-              "</span>";
-            slotStatus.classList.remove("d-none");
-          });
-        }
-      })();
-    </script>
+    <script src="site.js?v=3.2" defer></script>
+    <script src="services.js?v=5.0" defer></script>
+    <script type="module" src="site-motion.js?v=3.2"></script>
   </body>
 </html>
