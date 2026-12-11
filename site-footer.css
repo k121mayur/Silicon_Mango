@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Silicon Mango: site footer, shared by the home page (style.css + Bootstrap)
+   and the services page (site.css). Self-contained: tokens are scoped to
+   .svc-footer and the Bootstrap defaults that leak in are reset here.
+   ========================================================================== */
+
+.svc-footer {
+  /* Same palette as the original home page footer (.site-footer in style.css) */
+  --footer-bg: #01162b;
+  --footer-text: #94a3b8;
+  --footer-link: #cbd5e1;
+  --footer-link-hover: #38bdf8;
+  --footer-accent: #00b4d8;
+  --footer-line: rgba(255, 255, 255, 0.08);
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  border-top: 1px solid var(--footer-line);
+  padding: 80px 0 32px;
+  font-size: 14.5px;
+}
+.svc-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+  gap: 40px;
+}
+@media (max-width: 991.98px) {
+  .svc-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 575.98px) {
+  .svc-footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.svc-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.svc-footer-brand img {
+  height: 44px;
+  width: auto;
+}
+.svc-footer p {
+  line-height: 1.7;
+}
+.svc-footer-loc {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 13.5px;
+}
+.svc-footer-loc .i {
+  color: var(--footer-accent);
+  margin-top: 4px;
+}
+.svc-footer-heading {
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+.svc-footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.svc-footer-links a,
+.svc-footer-contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  color: var(--footer-link);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.svc-footer-links a:hover,
+.svc-footer-contact a:hover {
+  color: var(--footer-link-hover);
+}
+.svc-footer-contact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.svc-footer-contact .i {
+  color: var(--footer-accent);
+}
+.svc-socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.svc-social {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--footer-line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--footer-link);
+  transition: background-color 0.2s, border-color 0.2s, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.svc-social:hover {
+  background: var(--footer-accent);
+  border-color: var(--footer-accent);
+  transform: translateY(-2px);
+  color: #fff;
+}
+.svc-social .i {
+  font-size: 18px;
+}
+.svc-footer-bottom {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--footer-line);
+  text-align: center;
+  font-size: 13px;
+  color: var(--footer-text);
+}
+
+/* Resets so Bootstrap on the home page renders it the same as the services page */
+.svc-footer {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.svc-footer .svc-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+:where(.svc-footer p) {
+  margin: 0;
+}
+.svc-footer .svc-footer-heading {
+  font-family: inherit;
+  line-height: 1.4;
+}
+.svc-footer a,
+.svc-footer a:hover {
+  text-decoration: none;
+}
+.svc-footer .i {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

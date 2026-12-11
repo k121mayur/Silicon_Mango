@@ -4036,9 +4036,8 @@ html.lenis body {
   animation: home-marquee 48s linear infinite;
 }
 
-/* Pause under the pointer / keyboard focus so a logo can be read or clicked */
-.home-marquee:hover .home-marquee-track,
-.home-marquee:focus-within .home-marquee-track {
+/* Keeps moving under the pointer; pauses only while a keyboard user is on a logo */
+.home-marquee:has(:focus-visible) .home-marquee-track {
   animation-play-state: paused;
 }
 
@@ -4068,15 +4067,11 @@ html.lenis body {
   letter-spacing: -0.01em;
   white-space: nowrap;
   text-decoration: none;
-  filter: grayscale(1);
-  opacity: 0.72;
-  transition: filter 0.35s, opacity 0.35s, color 0.35s;
+  transition: color 0.35s;
 }
 
 .home-logos-group a:hover,
 .home-logos-group a:focus-visible {
-  filter: none;
-  opacity: 1;
   color: #0f172a;
   text-decoration: none;
 }

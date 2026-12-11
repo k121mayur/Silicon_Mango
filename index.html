@@ -57,8 +57,9 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
     />
-    <link rel="stylesheet" href="style.css?v=3.22" />
+    <link rel="stylesheet" href="style.css?v=3.26" />
     <link rel="stylesheet" href="site-header.css?v=1" />
+    <link rel="stylesheet" href="site-footer.css?v=2" />
 
     <!-- NoScript Fallback: Crawlers and No-JS users bypass overlay immediately -->
     <noscript>
@@ -243,6 +244,13 @@
       <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
       <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" /></symbol>
       <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+      <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></symbol>
+      <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /><path d="m10 15 5-3-5-3z" /></symbol>
     </svg>
 
     <!-- Header: plain text at the top, frosted glass once scrolled; hides while scrolling down -->
@@ -257,9 +265,9 @@
           <ul class="svc-nav-links">
             <li><a href="index.html" aria-current="page">Home</a></li>
             <li class="svc-nav-item--menu">
-              <button type="button" class="svc-nav-trigger" aria-expanded="false" aria-controls="svcServicesMenu">
+              <a href="services.html" class="svc-nav-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="svcServicesMenu">
                 Services <svg class="i" aria-hidden="true"><use href="#i-chevron-down" /></svg>
-              </button>
+              </a>
               <div class="svc-mega" id="svcServicesMenu">
                 <ul class="svc-mega-grid">
                   <li>
@@ -1076,84 +1084,80 @@
     </section>
 
     <!-- Standard Global Footer -->
-    <footer class="site-footer pt-5 pb-3">
-      <div class="container">
-        <div class="row">
-          <!-- Col 1: Brand & Ethos -->
-          <div class="col-lg-4 mb-4">
-            <div class="d-flex align-items-center mb-3">
-              <img src="images/logo 1.png" alt="Silicon Mango Logo" height="48" class="mr-2" />
-              <span class="text-white font-weight-bold h5 mb-0">Silicon Mango</span>
+    <footer class="svc-footer">
+      <div class="svc-container">
+        <div class="svc-footer-grid">
+          <!-- Brand & Mission -->
+          <div>
+            <div class="svc-footer-brand">
+              <img src="images/logo 1.png" alt="Silicon Mango Logo" width="44" height="44" loading="lazy" />
+              <span>Silicon Mango</span>
             </div>
-            <p class="text-muted small mb-3" style="line-height: 1.6;">
-              Empowering Social Impact Through Technology. Dedicated to building efficient, future-ready Non-Profits through custom apps, open-source platforms, and applied AI.
+            <p>
+              End-to-end websites, custom software, workflow automation, local AI, and open-source infrastructure for non-profits, CSR teams, and purpose-driven businesses.
             </p>
-            <p class="small text-info mb-0 font-italic" style="border-left: 2px solid #00b4d8; padding-left: 10px;">
-              &ldquo;More from Less.&rdquo; &mdash; Gandhian Engineering<br>
-              &ldquo;10x Better. 10x Cheaper.&rdquo; &mdash; Dr. R.A. Mashelkar
+            <p class="svc-footer-loc">
+              <svg class="i" aria-hidden="true"><use href="#i-map-pin" /></svg>
+              <span>Pune, Maharashtra, India (Serving organizations across India &amp; globally)</span>
             </p>
           </div>
 
-          <!-- Col 2: Solutions -->
-          <div class="col-lg-3 col-md-6 mb-4">
-            <h6 class="footer-heading">Solutions</h6>
-            <ul class="footer-links">
-              <li><a href="services.html#pillar-apps">Custom Web &amp; Android Apps</a></li>
-              <li><a href="services.html#pillar-opensource">Open Source Deployments</a></li>
-              <li><a href="services.html#pillar-automation">Workflow Automation (80G / MIS)</a></li>
-              <li><a href="services.html#pillar-ai">Applied AI &amp; Knowledge Agents</a></li>
-              <li><a href="services.html#pillar-hardware">NAS &amp; Sovereign Servers</a></li>
+          <!-- Services -->
+          <div>
+            <h2 class="svc-footer-heading">Services</h2>
+            <ul class="svc-footer-links">
+              <li><a href="/services/website-development.html">Website Development</a></li>
+              <li><a href="/services/software-development.html">Software Development</a></li>
+              <li><a href="/services/workflow-automation.html">Workflow Automation</a></li>
+              <li><a href="/services/ai-solutions.html">AI Solutions</a></li>
+              <li><a href="/services/hardware-solutions.html">Hardware Solutions</a></li>
+              <li><a href="/services/open-source-deployment.html">Open Source Deployment</a></li>
             </ul>
           </div>
 
-          <!-- Col 3: Explore -->
-          <div class="col-lg-2 col-md-6 mb-4">
-            <h6 class="footer-heading">Explore</h6>
-            <ul class="footer-links">
-              <li><a href="about.html">About &amp; Philosophy</a></li>
-              <li><a href="blog.html">Resources &amp; Insights</a></li>
-              <li><a href="https://academy.siliconmango.in" target="_blank" rel="noopener">Academy</a></li>
-              <li><a href="contact.html">Schedule Discovery Call</a></li>
+          <!-- Company & Initiatives -->
+          <div>
+            <h2 class="svc-footer-heading">Company &amp; Initiatives</h2>
+            <ul class="svc-footer-links">
+              <li><a href="about.html">About Silicon Mango</a></li>
+              <li><a href="https://academy.siliconmango.in" target="_blank" rel="noopener">Silicon Mango Academy</a></li>
+              <li><a href="services.html#why-choose-us">Our Approach (Zero Lock-In)</a></li>
+              <li><a href="services.html#discovery-call">Book a Discovery Call</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
             </ul>
           </div>
 
-          <!-- Col 4: Contact & Engagement -->
-          <div class="col-lg-3 mb-4">
-            <h6 class="footer-heading">Connect</h6>
-            <div class="footer-contact-item">
-              <i class="fas fa-envelope"></i>
+          <!-- Direct Contact -->
+          <div>
+            <h2 class="svc-footer-heading">Direct Contact</h2>
+            <div class="svc-footer-contact">
+              <svg class="i" aria-hidden="true"><use href="#i-mail" /></svg>
               <a href="mailto:mayur@siliconmango.com">mayur@siliconmango.com</a>
             </div>
-            <div class="footer-contact-item">
-              <i class="fas fa-phone-alt"></i>
+            <div class="svc-footer-contact">
+              <svg class="i" aria-hidden="true"><use href="#i-globe" /></svg>
+              <a href="https://www.siliconmango.com" target="_blank" rel="noopener">www.siliconmango.com</a>
+            </div>
+            <div class="svc-footer-contact">
+              <svg class="i" aria-hidden="true"><use href="#i-phone" /></svg>
               <a href="tel:+919503633029">+91 9503633029</a>
             </div>
-            <div class="footer-contact-item">
-              <i class="fas fa-map-marker-alt"></i>
-              <span>Pune, Maharashtra, India</span>
-            </div>
-            <div class="d-flex mt-3" style="gap: 10px;">
-              <a href="https://www.linkedin.com/company/silicon-mango" target="_blank" rel="noopener" class="social-icon-btn" aria-label="LinkedIn">
-                <i class="fab fa-linkedin-in"></i>
+            <div class="svc-socials">
+              <a href="https://www.linkedin.com/company/silicon-mango" target="_blank" rel="noopener" class="svc-social" aria-label="Silicon Mango on LinkedIn">
+                <svg class="i" aria-hidden="true"><use href="#i-linkedin" /></svg>
               </a>
-              <a href="https://github.com/siliconmango" target="_blank" rel="noopener" class="social-icon-btn" aria-label="GitHub">
-                <i class="fab fa-github"></i>
+              <a href="https://github.com/siliconmango" target="_blank" rel="noopener" class="svc-social" aria-label="Silicon Mango on GitHub">
+                <svg class="i" aria-hidden="true"><use href="#i-github" /></svg>
+              </a>
+              <a href="https://www.youtube.com/@siliconmango" target="_blank" rel="noopener" class="svc-social" aria-label="Silicon Mango on YouTube">
+                <svg class="i" aria-hidden="true"><use href="#i-youtube" /></svg>
               </a>
             </div>
           </div>
         </div>
 
-        <div class="footer-bottom-bar">
-          <div class="row align-items-center">
-            <div class="col-md-7 text-center text-md-left mb-2 mb-md-0">
-              <p class="small text-muted mb-0">&copy; 2026 Silicon Mango. All rights reserved. Technology that serves humanity.</p>
-            </div>
-            <div class="col-md-5 text-center text-md-right">
-              <span class="badge badge-dark px-3 py-1 font-weight-normal border border-secondary text-muted small">
-                80% Team Social Sector Background
-              </span>
-            </div>
-          </div>
+        <div class="svc-footer-bottom">
+          &copy; 2026 Silicon Mango. All Rights Reserved. | Built with Open Standards &amp; Zero Vendor Lock-In.
         </div>
       </div>
     </footer>
@@ -1976,7 +1980,7 @@
       })();
     </script>
 
-    <script src="site.js?v=3.3" defer></script>
+    <script src="site.js?v=3.4" defer></script>
     <!-- Smooth scroll (Lenis), same feel as the services page -->
     <script type="module">
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -79,10 +79,26 @@
         menuItem.classList.toggle("is-open", open);
         trigger.setAttribute("aria-expanded", open ? "true" : "false");
       };
-      trigger.addEventListener("click", function () {
-        setMega(trigger.getAttribute("aria-expanded") !== "true");
+      var canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      // "Services" is a link to services.html. With a mouse, hover opens the
+      // menu and a click goes to the page; on touch, the first tap opens the
+      // menu and a second tap goes to the page.
+      trigger.addEventListener("click", function (e) {
+        if (!canHover && trigger.getAttribute("aria-expanded") !== "true") {
+          e.preventDefault();
+          setMega(true);
+        }
       });
-      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      // Keyboard: Enter follows the link, Arrow Down opens the menu
+      trigger.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          setMega(true);
+          var first = $(".svc-mega a", menuItem);
+          if (first) first.focus();
+        }
+      });
+      if (canHover) {
         menuItem.addEventListener("mouseenter", function () { setMega(true); });
         menuItem.addEventListener("mouseleave", function () {
           window.clearTimeout(closeTimer);
@@ -92,7 +108,7 @@
       menuItem.addEventListener("focusout", function (e) {
         if (!menuItem.contains(e.relatedTarget)) setMega(false);
       });
-      $all("a", menuItem).forEach(function (a) {
+      $all(".svc-mega a", menuItem).forEach(function (a) {
         a.addEventListener("click", function () { setMega(false); });
       });
       document.addEventListener("click", function (e) {
