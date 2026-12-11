@@ -519,11 +519,28 @@
   background: var(--tile);
   color: var(--ink);
 }
-.svc-mega-icon {
+/* Service icon: monochrome glyph in a small outlined tile */
+.svc-mega-ico {
+  display: grid;
+  place-items: center;
   flex-shrink: 0;
-  width: 26px;
-  height: 26px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fff;
   color: var(--forest-700);
+  --amber: currentColor; /* drop the two-tone accent inside the menu */
+  transition: border-color 0.2s, color 0.2s;
+}
+.svc-mega-ico svg {
+  width: 20px;
+  height: 20px;
+}
+.svc-mega-grid a:hover .svc-mega-ico,
+.svc-mega-grid a:focus-visible .svc-mega-ico {
+  border-color: var(--border-strong);
+  color: var(--forest-900);
 }
 .svc-mega-grid strong {
   display: block;
@@ -539,7 +556,7 @@
   line-height: 1.45;
   color: var(--muted);
 }
-.svc-mega-all {
+.svc-nav-links .svc-mega-all {
   display: flex;
   justify-content: space-between;
   min-height: 0;
@@ -550,10 +567,10 @@
   font-size: 14px;
   font-weight: 600;
 }
-.svc-mega-all::after {
+.svc-nav-links .svc-mega-all::after {
   display: none;
 }
-.svc-mega-all:hover {
+.svc-nav-links .svc-mega-all:hover {
   color: var(--forest-700);
 }
 

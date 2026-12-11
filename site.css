@@ -620,43 +620,6 @@ html.lenis body {
   }
 }
 
-/* Organizations we have supported */
-.svc-logos {
-  padding: 56px 0 64px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-}
-.svc-logos-title {
-  margin-bottom: 36px;
-  text-align: center;
-  font-size: 18px;
-  font-weight: 600;
-  color: #000;
-}
-.svc-logos .svc-marquee-group a {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  min-height: 72px;
-  color: var(--ink-soft);
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  text-decoration: none;
-  transition: color 0.35s;
-}
-.svc-logos .svc-marquee-group a:hover,
-.svc-logos .svc-marquee-group a:focus-visible {
-  color: var(--ink);
-}
-.svc-logos img {
-  width: 72px;
-  height: 72px;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-}
-
 /* Statement + stats */
 .svc-statement {
   padding: 120px 0 0;

@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Organizations we have supported: shared by the home and services pages.
+   One fixed, centred row of logos (no cards), each fitted into the same box
+   so wordmarks and round emblems carry the same visual weight; the name sits
+   underneath in small muted text.
+   ========================================================================== */
+.org-logos {
+  padding: 64px 0 72px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.org-logos-inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.org-logos-title {
+  margin: 0 0 40px;
+  text-align: center;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: #0f172a;
+}
+
+.org-logos-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.org-logos-list li {
+  width: 140px;
+}
+
+.org-logos-list a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  text-decoration: none !important;
+}
+
+/* Same box for every logo; contain keeps each one's proportions */
+.org-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 64px;
+}
+.org-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  /* multiply drops white JPEG backgrounds; the slight brightness/contrast
+     lift pushes off-white boxes (Niti Niketan, AKRSP) to white so they vanish too */
+  mix-blend-mode: multiply;
+  filter: brightness(1.06) contrast(1.08);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.org-name {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #64748b;
+  transition: color 0.2s ease;
+}
+
+.org-logos-list a:hover .org-logo img {
+  transform: scale(1.04);
+}
+.org-logos-list a:hover .org-name,
+.org-logos-list a:focus-visible .org-name {
+  color: #0f172a;
+}
+.org-logos-list a:focus-visible {
+  outline: 2px solid #0f172a;
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+/* Phones: two even columns */
+@media (max-width: 575.98px) {
+  .org-logos {
+    padding: 48px 0 56px;
+  }
+  .org-logos-title {
+    margin-bottom: 32px;
+  }
+  .org-logos-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 16px;
+  }
+  .org-logos-list li {
+    width: auto;
+  }
+  .org-logo {
+    width: 100%;
+    max-width: 140px;
+    height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .org-logo img {
+    transition: none;
+  }
+}
