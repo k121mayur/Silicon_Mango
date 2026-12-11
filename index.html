@@ -57,7 +57,7 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
     />
-    <link rel="stylesheet" href="style.css?v=3.26" />
+    <link rel="stylesheet" href="style.css?v=3.33" />
     <link rel="stylesheet" href="site-header.css?v=5" />
     <link rel="stylesheet" href="site-footer.css?v=2" />
     <link rel="stylesheet" href="org-logos.css?v=1" />
@@ -450,153 +450,67 @@
     </section>
 
 
-    <!-- Section 3: Why Silicon Mango? (Diagram matching User Sketch) -->
-    <section class="connecting-section" id="why-silicon-mango">
-      <div class="container-fluid connecting-outer-container">
-        
-        <!-- Header -->
-        <div class="connecting-header text-center">
-          <div class="connecting-badge-pill">THE CHALLENGE &amp; OUR SOLUTION</div>
-          <h2 class="connecting-title">
-            Connecting Village Work<br />
-            with <span class="connecting-title-highlight">Modern Technology</span>
-          </h2>
-          <p class="connecting-subtitle">
+    <!-- Section 3: Why Silicon Mango? Each field challenge paired with how we solve it -->
+    <section class="ps-section" id="why-silicon-mango" aria-labelledby="ps-heading">
+      <div class="ps-container">
+        <div class="ps-head">
+          <h2 class="ps-heading" id="ps-heading">Connecting Village Work with Modern Technology</h2>
+          <p class="ps-lead">
             We understand the real challenges NGOs face in the field and build practical, low-cost technology solutions that actually work.
           </p>
         </div>
 
-        <!-- Diagram Canvas / Wrapper -->
-        <div class="connecting-diagram-wrapper">
-          
-          <!-- Dynamic SVG Connecting Curved Lines -->
-          <svg class="connecting-lines-svg" aria-hidden="true"></svg>
-
-          <!-- Diagram Grid -->
-          <div class="connecting-diagram-grid">
-            
-            <!-- Left Column: 3 Problem Cards -->
-            <div class="connecting-col connecting-col-problems">
-              
-              <!-- Problem 01 -->
-              <div class="connecting-card connecting-card-problem" id="diag-card-p1">
-                <div class="connecting-card-icon-box icon-box-problem">
-                  <i class="fas fa-coins"></i>
-                </div>
-                <div class="connecting-card-body">
-                  <div class="connecting-card-badge badge-problem">
-                    <span class="badge-dot dot-red"></span> PROBLEM 01
-                  </div>
-                  <h3 class="connecting-card-title">Software Costs Too Much Money</h3>
-                  <p class="connecting-card-desc">
-                    Big computer software companies charge huge fees every year. This drains away money that NGOs need to help poor families and village children.
-                  </p>
-                </div>
-                <div class="connecting-node node-problem" aria-hidden="true"></div>
-              </div>
-
-              <!-- Problem 02 -->
-              <div class="connecting-card connecting-card-problem" id="diag-card-p2">
-                <div class="connecting-card-icon-box icon-box-problem">
-                  <i class="fas fa-mobile-alt"></i>
-                </div>
-                <div class="connecting-card-body">
-                  <div class="connecting-card-badge badge-problem">
-                    <span class="badge-dot dot-red"></span> PROBLEM 02
-                  </div>
-                  <h3 class="connecting-card-title">City Tech Companies Don't Understand Villages</h3>
-                  <p class="connecting-card-desc">
-                    City developers don't know village reality. They don't understand that mobile network is weak in villages, or how field workers and women's Bachat Gat (SHG) work.
-                  </p>
-                </div>
-                <div class="connecting-node node-problem" aria-hidden="true"></div>
-              </div>
-
-              <!-- Problem 03 -->
-              <div class="connecting-card connecting-card-problem" id="diag-card-p3">
-                <div class="connecting-card-icon-box icon-box-problem">
-                  <i class="fas fa-users"></i>
-                </div>
-                <div class="connecting-card-body">
-                  <div class="connecting-card-badge badge-problem">
-                    <span class="badge-dot dot-red"></span> PROBLEM 03
-                  </div>
-                  <h3 class="connecting-card-title">Outside Developers Leave You Alone</h3>
-                  <p class="connecting-card-desc">
-                    Freelancers build a quick tool, take money, and disappear. When something stops working, nobody is there to help or fix the computer software.
-                  </p>
-                </div>
-                <div class="connecting-node node-problem" aria-hidden="true"></div>
-              </div>
-
-            </div>
-
-            <!-- Center Silicon Mango Hub -->
-            <div class="connecting-hub-wrapper">
-              <div class="connecting-hub-circle">
-                <img src="images/logo 1.png" alt="Silicon Mango Emblem" class="connecting-hub-logo" />
-              </div>
-              <div class="connecting-hub-badge">SILICON MANGO</div>
-            </div>
-
-            <!-- Right Column: 3 Solution Cards -->
-            <div class="connecting-col connecting-col-solutions">
-              
-              <!-- Solution 01 -->
-              <div class="connecting-card connecting-card-solution" id="diag-card-s1">
-                <div class="connecting-card-icon-box icon-box-solution-1">
-                  <i class="fas fa-wrench"></i>
-                </div>
-                <div class="connecting-card-body">
-                  <div class="connecting-card-badge badge-solution-1">
-                    <span class="badge-dot dot-blue"></span> SOLUTION 01
-                  </div>
-                  <h3 class="connecting-card-title">Smart Tools at Very Low Cost</h3>
-                  <p class="connecting-card-desc">
-                    We use high-quality, free and open-source tools. NGOs get 10 times better software at a very low cost, saving your money for real social work.
-                  </p>
-                </div>
-                <div class="connecting-node node-solution-1" aria-hidden="true"></div>
-              </div>
-
-              <!-- Solution 02 -->
-              <div class="connecting-card connecting-card-solution" id="diag-card-s2">
-                <div class="connecting-card-icon-box icon-box-solution-2">
-                  <i class="fas fa-chart-bar"></i>
-                </div>
-                <div class="connecting-card-body">
-                  <div class="connecting-card-badge badge-solution-2">
-                    <span class="badge-dot dot-green"></span> SOLUTION 02
-                  </div>
-                  <h3 class="connecting-card-title">We Know Villages &amp; Build Offline Apps</h3>
-                  <p class="connecting-card-desc">
-                    80% of our team has directly worked in villages with NGOs. We make mobile apps that work smoothly even when there is no internet network.
-                  </p>
-                </div>
-                <div class="connecting-node node-solution-2" aria-hidden="true"></div>
-              </div>
-
-              <!-- Solution 03 -->
-              <div class="connecting-card connecting-card-solution" id="diag-card-s3">
-                <div class="connecting-card-icon-box icon-box-solution-3">
-                  <i class="fas fa-handshake"></i>
-                </div>
-                <div class="connecting-card-body">
-                  <div class="connecting-card-badge badge-solution-3">
-                    <span class="badge-dot dot-blue"></span> SOLUTION 03
-                  </div>
-                  <h3 class="connecting-card-title">We Stay With You as True Partners</h3>
-                  <p class="connecting-card-desc">
-                    We never leave you alone. We train your staff with patience, stay with your organization, and keep your software running smoothly year after year.
-                  </p>
-                </div>
-                <div class="connecting-node node-solution-3" aria-hidden="true"></div>
-              </div>
-
-            </div>
-
-          </div>
+        <div class="ps-cols" aria-hidden="true">
+          <span></span>
+          <span>The challenge</span>
+          <span></span>
+          <span>How Silicon Mango solves it</span>
         </div>
+
+        <ol class="ps-list">
+          <li class="ps-row">
+            <span class="ps-num" aria-hidden="true">01</span>
+            <div class="ps-cell ps-problem">
+              <span class="ps-tag">The challenge</span>
+              <h3 class="ps-title">Software Costs Too Much Money</h3>
+              <p class="ps-copy">Big computer software companies charge huge fees every year. This drains away money that NGOs need to help poor families and village children.</p>
+            </div>
+            <span class="ps-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg></span>
+            <div class="ps-cell ps-solution">
+              <span class="ps-tag">How we solve it</span>
+              <h3 class="ps-title">Smart Tools at Very Low Cost</h3>
+              <p class="ps-copy">We use high-quality, free and open-source tools. NGOs get 10 times better software at a very low cost, saving your money for real social work.</p>
+            </div>
+          </li>
+          <li class="ps-row">
+            <span class="ps-num" aria-hidden="true">02</span>
+            <div class="ps-cell ps-problem">
+              <span class="ps-tag">The challenge</span>
+              <h3 class="ps-title">City Tech Companies Don't Understand Villages</h3>
+              <p class="ps-copy">City developers don't know village reality. They don't understand that mobile network is weak in villages, or how field workers and women's Bachat Gat (SHG) work.</p>
+            </div>
+            <span class="ps-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg></span>
+            <div class="ps-cell ps-solution">
+              <span class="ps-tag">How we solve it</span>
+              <h3 class="ps-title">We Know Villages &amp; Build Offline Apps</h3>
+              <p class="ps-copy">80% of our team has directly worked in villages with NGOs. We make mobile apps that work smoothly even when there is no internet network.</p>
+            </div>
+          </li>
+          <li class="ps-row">
+            <span class="ps-num" aria-hidden="true">03</span>
+            <div class="ps-cell ps-problem">
+              <span class="ps-tag">The challenge</span>
+              <h3 class="ps-title">Outside Developers Leave You Alone</h3>
+              <p class="ps-copy">Freelancers build a quick tool, take money, and disappear. When something stops working, nobody is there to help or fix the computer software.</p>
+            </div>
+            <span class="ps-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg></span>
+            <div class="ps-cell ps-solution">
+              <span class="ps-tag">How we solve it</span>
+              <h3 class="ps-title">We Stay With You as True Partners</h3>
+              <p class="ps-copy">We never leave you alone. We train your staff with patience, stay with your organization, and keep your software running smoothly year after year.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -1126,84 +1040,36 @@
       crossorigin="anonymous"
     ></script>
 
-    <!-- Dynamic SVG Connecting Lines for Section 3 -->
+    <!-- Why Silicon Mango: reveal the challenge/solution rows one by one -->
     <script>
-      (function() {
-        function updateConnectingLines() {
-          const container = document.querySelector('.connecting-diagram-wrapper');
-          const svg = document.querySelector('.connecting-lines-svg');
-          const hubCircle = document.querySelector('.connecting-hub-circle');
-          if (!container || !svg || !hubCircle) return;
+      (function initPsReveal() {
+        const section = document.getElementById('why-silicon-mango');
+        if (!section || !('IntersectionObserver' in window)) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-          if (window.innerWidth < 992) {
-            svg.innerHTML = '';
-            return;
-          }
+        const rows = Array.from(section.querySelectorAll('.ps-row'));
+        section.classList.add('ps-armed');
 
-          const cRect = container.getBoundingClientRect();
-          const hRect = hubCircle.getBoundingClientRect();
+        // Rows that enter together still go in order, a beat apart
+        let queue = Promise.resolve();
+        const show = (row) => {
+          queue = queue.then(() => new Promise((done) => {
+            row.classList.add('is-in');
+            setTimeout(done, 260);
+          }));
+        };
 
-          const hx = hRect.left + hRect.width / 2 - cRect.left;
-          const hy = hRect.top + hRect.height / 2 - cRect.top;
-          const radius = (hRect.width / 2) + 2;
+        const io = new IntersectionObserver((entries) => {
+          entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => rows.indexOf(a.target) - rows.indexOf(b.target))
+            .forEach((e) => {
+              io.unobserve(e.target);
+              show(e.target);
+            });
+        }, { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
 
-          const connections = [
-            { id: 'diag-card-p1', color: '#f87171', angle: 150 }, // Top-left
-            { id: 'diag-card-p2', color: '#f87171', angle: 180 }, // Mid-left
-            { id: 'diag-card-p3', color: '#f87171', angle: 210 }, // Bottom-left
-            { id: 'diag-card-s1', color: '#34d399', angle: 30 },  // Top-right
-            { id: 'diag-card-s2', color: '#22c55e', angle: 0 },   // Mid-right
-            { id: 'diag-card-s3', color: '#22c55e', angle: 330 }  // Bottom-right
-          ];
-
-          let svgHtml = '';
-          connections.forEach(function(item) {
-            const card = document.getElementById(item.id);
-            if (!card) return;
-            const node = card.querySelector('.connecting-node');
-            if (!node) return;
-
-            const nRect = node.getBoundingClientRect();
-            const nx = nRect.left + nRect.width / 2 - cRect.left;
-            const ny = nRect.top + nRect.height / 2 - cRect.top;
-
-            const rad = item.angle * (Math.PI / 180);
-            const hxPoint = hx + Math.cos(rad) * radius;
-            const hyPoint = hy - Math.sin(rad) * radius;
-
-            const dx = nx - hxPoint;
-            const cx1 = hxPoint + dx * 0.45;
-            const cy1 = hyPoint;
-            const cx2 = nx - dx * 0.45;
-            const cy2 = ny;
-
-            svgHtml += '<path d="M ' + hxPoint.toFixed(1) + ' ' + hyPoint.toFixed(1) + 
-                       ' C ' + cx1.toFixed(1) + ' ' + cy1.toFixed(1) + 
-                       ', ' + cx2.toFixed(1) + ' ' + cy2.toFixed(1) + 
-                       ', ' + nx.toFixed(1) + ' ' + ny.toFixed(1) + 
-                       '" fill="none" stroke="' + item.color + 
-                       '" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round" opacity="0.85" />';
-            svgHtml += '<circle cx="' + hxPoint.toFixed(1) + '" cy="' + hyPoint.toFixed(1) + '" r="3.5" fill="' + item.color + '" />';
-          });
-
-          svg.innerHTML = svgHtml;
-        }
-
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', updateConnectingLines);
-        } else {
-          updateConnectingLines();
-        }
-
-        window.addEventListener('load', updateConnectingLines);
-        window.addEventListener('resize', updateConnectingLines);
-
-        if (window.ResizeObserver) {
-          const container = document.querySelector('.connecting-diagram-wrapper');
-          if (container) {
-            new ResizeObserver(updateConnectingLines).observe(container);
-          }
-        }
+        rows.forEach((row) => io.observe(row));
       })();
     </script>
 
