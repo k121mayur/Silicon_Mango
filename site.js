@@ -56,7 +56,7 @@
       }
       var nav = $(".svc-nav", header);
       var mid = header.offsetTop + (nav ? nav.offsetTop + nav.offsetHeight / 2 : 36); // layout position, ignores the hide transform
-      header.classList.toggle("is-dark", y > 16 && isDarkBehind(mid));
+      header.classList.toggle("is-dark", (y > 16 || header.hasAttribute("data-dark-top")) && isDarkBehind(mid));
     };
     var onScroll = function () {
       if (!ticking) {

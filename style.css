@@ -2338,310 +2338,402 @@ body {
   gap: 8px;
 }
 
-/* 5. Hardware & Infrastructure (Orchid Security Style Parallax Glow on White Background) */
+/* 5. Hardware & Infrastructure — scroll-synced showcase on a light Aurora Flow background
+   (names left, large product shot right, bleeding off the page edge).
+   Deliberately shorter than the viewport and not pinned, so the sections above and
+   below stay in view; the inline showcase script steps through the items as the
+   section scrolls past. */
 .hw-infra-section {
+  --hw-bg: #ffffff;
+  --hw-text: #0f172a;
+  --hw-muted: #475569;
+  --hw-faint: rgba(15, 23, 42, 0.13);
+  --hw-accent: #ea580c;
+  --hw-media-h: clamp(260px, min(32vw, 46vh), 440px);
   position: relative;
-  background-color: #ffffff;
-  color: #0f172a;
-  overflow: hidden;
-  padding: 85px 0 95px 0;
+  background-color: var(--hw-bg);
+  color: var(--hw-text);
   border-top: 1px solid #e2e8f0;
   border-bottom: 1px solid #e2e8f0;
-  transition: background 0.3s ease;
 }
 
-/* Scroll-to-Reveal Parallax Gradient Beam Container (Opens Downwards on Scroll Down, Retracts Upwards on Scroll Up) */
-.hw-gradient-beam-wrapper {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%) translateY(-28px) scale(0.65, 0.08);
-  transform-origin: top center;
-  width: 100%;
-  max-width: 1240px;
-  height: 380px;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0;
-  will-change: transform, opacity;
-  transition: opacity 0.18s ease-out;
-}
-
-
-/* Custom Pure Vector Gradient Beam (Zero External Image) */
-.hw-beam-svg {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 1100px;
-  height: 310px;
-  pointer-events: none;
-  z-index: 2;
-  overflow: visible;
-  filter: drop-shadow(0 14px 28px rgba(249, 115, 22, 0.42));
-}
-
-/* Ambient wide atmospheric glow washing downwards onto white surface */
-.hw-beam-ambient {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 88%;
-  height: 280px;
-  background: radial-gradient(
-    ellipse at 50% 0%,
-    rgba(249, 115, 22, 0.3) 0%,
-    rgba(251, 146, 60, 0.15) 45%,
-    rgba(234, 88, 12, 0) 75%
-  );
-  filter: blur(36px);
-  z-index: 1;
-  pointer-events: none;
-}
-
-/* Section Header Typography on White Background */
-.hw-infra-section .hw-header {
+.hw-infra-section .hw-showcase-frame {
   position: relative;
-  z-index: 2;
-  margin-bottom: 46px;
-}
-
-.hw-infra-section .hw-badge-tag {
-  display: inline-flex;
-  align-items: center;
-  background: #fff7ed;
-  color: #ea580c;
-  border: 1px solid #fed7aa;
-  box-shadow: 0 2px 10px rgba(249, 115, 22, 0.1);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 5px 14px;
-  border-radius: 9999px;
-  margin-bottom: 16px;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
-.hw-infra-section .hw-title-glow {
-  color: #0f172a;
-  font-size: 38px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  margin-bottom: 14px;
-  text-shadow: none;
-}
-
-.hw-infra-section .hw-subtitle {
-  color: #64748b;
-  font-size: 15.5px;
-  line-height: 1.6;
-  max-width: 700px;
-  margin: 0 auto;
-}
-
-/* Fallback & default hw-card (when outside hw-infra-section) */
-.hw-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 30px 24px;
-  height: 100%;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
-  transition: all 0.3s ease;
-}
-.hw-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 28px -6px rgba(1, 29, 61, 0.1);
-  border-color: #cbd5e1;
-}
-.hw-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 10px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  color: #011d3d;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  margin-bottom: 18px;
-}
-.hw-title {
-  font-size: 18px;
-  font-weight: 700;
-  color: #0f172a;
-  margin-bottom: 10px;
-}
-.hw-desc {
-  font-size: 13.5px;
-  color: #64748b;
-  line-height: 1.55;
-  margin-bottom: 14px;
-}
-.hw-badge {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #0369a1;
-  background: #e0f2fe;
-  padding: 4px 10px;
-  border-radius: 6px;
-  display: inline-block;
-}
-
-/* Hardware Cards inside hw-infra-section (Prominent Hardware Showcase Redesign) */
-.hw-infra-section .hw-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 20px;
-  padding: 0;
-  height: 100%;
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
+  padding: clamp(64px, 9vh, 96px) 0;
   overflow: hidden;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
+  isolation: isolate;
+  background: var(--hw-bg);
 }
 
-.hw-infra-section .hw-card:hover {
-  transform: translateY(-8px);
-  border-color: #fdba74;
-  box-shadow: 0 20px 42px -10px rgba(234, 88, 12, 0.15), 0 0 0 1px rgba(251, 146, 60, 0.35);
+.hw-infra-section .hw-aurora {
+  display: none;
 }
 
-/* 1. Hero Hardware Stage (Dedicated Visual Showcase) */
-.hw-infra-section .hw-stage {
-  position: relative;
-  height: 215px;
-  background: radial-gradient(circle at 50% 65%, #fff7ed 0%, #f8fafc 65%, #f1f5f9 100%);
-  border-bottom: 1px solid #f1f5f9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px 20px;
-  overflow: visible;
-}
-
-/* Ambient Radial Glow underneath the Machine */
-.hw-infra-section .hw-stage-glow {
+/* Aurora background: canvas fades in once the first frame is drawn.
+   The gradient underneath is the no-WebGL fallback. */
+.hw-infra-section .hw-aurora {
   position: absolute;
-  bottom: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 190px;
-  height: 50px;
-  background: radial-gradient(ellipse, rgba(249, 115, 22, 0.22) 0%, rgba(249, 115, 22, 0) 70%);
-  filter: blur(14px);
-  border-radius: 50%;
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
-  transition: all 0.4s ease;
+  background:
+    radial-gradient(55% 45% at 78% 40%, rgba(79, 125, 240, 0.16) 0%, transparent 70%),
+    radial-gradient(45% 40% at 60% 80%, rgba(247, 146, 74, 0.14) 0%, transparent 70%),
+    var(--hw-bg);
+  /* melt into the white page at the top and bottom edges */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
 }
 
-.hw-infra-section .hw-card:hover .hw-stage-glow {
-  width: 230px;
-  height: 60px;
-  background: radial-gradient(ellipse, rgba(234, 88, 12, 0.38) 0%, rgba(249, 115, 22, 0) 75%);
-  filter: blur(16px);
+.hw-infra-section .hw-aurora-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 1.2s ease;
 }
 
-/* Hero Hardware Image */
-.hw-infra-section .hw-stage-img {
+.hw-infra-section .hw-aurora--live .hw-aurora-canvas {
+  opacity: 1;
+}
+
+.hw-infra-section .hw-aurora--static .hw-aurora-canvas {
+  display: none;
+}
+
+/* Scrim: keeps the text column clean; ribbons show mostly behind the product */
+.hw-infra-section .hw-aurora::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.2) 35%, rgba(255, 255, 255, 0) 55%);
+}
+
+.hw-infra-section .hw-showcase-inner {
   position: relative;
-  z-index: 2;
-  max-height: 145px;
-  max-width: 90%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 14px 22px rgba(15, 23, 42, 0.16));
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+  z-index: 1;
 }
 
-.hw-infra-section .hw-card:hover .hw-stage-img {
-  transform: translateY(-8px) scale(1.06);
-  filter: drop-shadow(0 20px 28px rgba(15, 23, 42, 0.2)) drop-shadow(0 0 16px rgba(249, 115, 22, 0.25));
+/* A little wider than the site container, so the text column starts further left.
+   Still centred, so the GPU width cap (based on 50vw) stays correct. */
+@media (min-width: 1200px) {
+  .hw-infra-section .hw-showcase-inner {
+    max-width: 1280px;
+  }
 }
 
-/* 2. Card Content Body */
-.hw-infra-section .hw-body {
-  padding: 26px 26px 24px 26px;
+.hw-infra-section .hw-intro {
+  max-width: 640px;
+}
+
+/* Two equal columns: text (heading + names) left, product right.
+   Columns stretch to the same height so the heading lines up with the
+   top of the image and the last name with the last caption line. */
+.hw-infra-section .hw-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(40px, 6vw, 96px);
+  align-items: stretch;
+  min-height: 0;
+}
+
+.hw-infra-section .hw-lead {
   display: flex;
   flex-direction: column;
-  flex-grow: 1;
+  justify-content: space-between;
+  gap: 44px;
 }
 
-.hw-infra-section .hw-title {
-  font-size: 19.5px;
-  font-weight: 800;
-  color: #0f172a;
-  margin-bottom: 12px;
-  letter-spacing: -0.015em;
-  line-height: 1.35;
-}
-
-.hw-infra-section .hw-desc {
-  font-size: 14px;
-  color: #64748b;
-  line-height: 1.6;
-  margin-bottom: 22px;
-  flex-grow: 1;
-}
-
-/* 3. Bottom Impact Box */
-.hw-infra-section .hw-impact-box {
-  margin-top: auto;
-  padding-top: 16px;
-  border-top: 1px dashed #e2e8f0;
-  display: flex;
-}
-
-.hw-infra-section .hw-badge {
-  font-size: 12px;
+.hw-infra-section .hw-intro-title {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 2.4vw, 34px);
   font-weight: 600;
-  color: #c2410c;
-  background: #fff7ed;
-  border: 1px solid #fed7aa;
-  padding: 7px 12px;
-  border-radius: 8px;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--hw-text);
+}
+
+.hw-infra-section .hw-intro-sub {
+  margin: 0;
+  max-width: 520px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--hw-muted);
+}
+
+/* Left: big names, inactive ones faded */
+.hw-infra-section .hw-names {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hw-infra-section .hw-name {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: clamp(36px, min(5vw, 8vh), 72px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--hw-faint);
+  cursor: pointer;
+  transition: color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hw-infra-section .hw-name:hover {
+  color: rgba(15, 23, 42, 0.3);
+}
+
+.hw-infra-section .hw-name.is-active {
+  color: var(--hw-text);
+}
+
+.hw-infra-section .hw-name:focus-visible {
+  outline: 2px solid var(--hw-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Right: stacked panels, only the active one visible */
+.hw-infra-section .hw-panels {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  align-items: start;
+}
+
+/* Entry transition. --hw-shift is +1 when an item enters from below (scrolling down)
+   and -1 when it enters from above; the script sets it on the incoming and outgoing
+   panels so the motion follows the scroll direction. */
+.hw-infra-section .hw-panel {
+  --hw-shift: 1;
+  --hw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  grid-area: 1 / 1;
   width: 100%;
+  max-width: 520px;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s ease, visibility 0s linear 0.7s;
+}
+
+.hw-infra-section .hw-panel.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s ease, visibility 0s;
+}
+
+.hw-infra-section .hw-panel-media img,
+.hw-infra-section .hw-panel-title,
+.hw-infra-section .hw-panel-desc,
+.hw-infra-section .hw-panel-meta {
+  transition: transform 0.9s var(--hw-ease), opacity 0.7s ease, filter 0.8s var(--hw-ease);
+}
+
+.hw-infra-section .hw-panel:not(.is-active) .hw-panel-media img {
+  opacity: 0;
+  transform: translateY(calc(var(--hw-shift) * 44px)) scale(0.94);
+  filter: blur(10px);
+}
+
+.hw-infra-section .hw-panel:not(.is-active) .hw-panel-title {
+  opacity: 0;
+  transform: translateY(calc(var(--hw-shift) * 18px));
+}
+
+.hw-infra-section .hw-panel:not(.is-active) .hw-panel-desc {
+  opacity: 0;
+  transform: translateY(calc(var(--hw-shift) * 22px));
+}
+
+.hw-infra-section .hw-panel:not(.is-active) .hw-panel-meta {
+  opacity: 0;
+  transform: translateY(calc(var(--hw-shift) * 26px));
+}
+
+/* Stagger on the way in; the outgoing item leaves together and slightly faster */
+.hw-infra-section .hw-panel.is-active .hw-panel-title { transition-delay: 0.1s; }
+.hw-infra-section .hw-panel.is-active .hw-panel-desc { transition-delay: 0.17s; }
+.hw-infra-section .hw-panel.is-active .hw-panel-meta { transition-delay: 0.24s; }
+
+/* Used by the script to place an incoming panel at its start position without animating */
+.hw-infra-section .hw-panel.is-prep,
+.hw-infra-section .hw-panel.is-prep * {
+  transition: none !important;
+}
+
+/* Large product shot, anchored left and allowed to run off the right edge of the
+   page (the frame clips it), with a faint floor reflection underneath. */
+.hw-infra-section .hw-panel-media {
+  position: relative;
+  height: var(--hw-media-h);
+}
+
+.hw-infra-section .hw-panel-media img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  filter: blur(0);
+  -webkit-box-reflect: below var(--hw-reflect-gap, 2px) linear-gradient(transparent 76%, rgba(255, 255, 255, 0.22));
+}
+
+/* GPU server: its trimmed image ends right at the chassis, so give the
+   reflection a little air */
+#hwPanel2 .hw-panel-media img {
+  --hw-reflect-gap: 10px;
+}
+
+/* The NAS and GPU server shots are wide; at the shared height they ran off the
+   page. Show them whole instead: cap its width at the space between the column's left
+   edge and the right edge of the viewport (half the viewport minus half the
+   column gap, minus a 32px margin). It stays on the shared baseline. */
+.hw-infra-section .hw-panel-media--fit img {
+  height: auto;
+  max-height: 100%;
+  max-width: calc(50vw - clamp(20px, 3vw, 48px) - 32px);
+}
+
+/* The Raspberry Pi shot is square, so at the shared height it looks small next to
+   the wide NAS and GPU shots. Within the same section height it is made as large
+   as fits: its top reaches into the frame's top padding (1.15x the shared height
+   above the baseline, the most that stays unclipped), and its bottom drops into
+   the gap the reflection uses on the other two, so it gets no reflection itself.
+   Captions keep the shared position. */
+.hw-infra-section .hw-panel-media--square img {
+  height: calc(var(--hw-media-h) * 1.29);
+  bottom: calc(var(--hw-media-h) * -0.14);
+  -webkit-box-reflect: unset;
+}
+
+.hw-infra-section .hw-panel-caption {
+  /* leaves room for the reflection under the product */
+  margin-top: calc(var(--hw-media-h) * 0.2 + 12px);
+}
+
+.hw-infra-section .hw-panel-title {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--hw-text);
+}
+
+.hw-infra-section .hw-panel-desc {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--hw-muted);
+}
+
+.hw-infra-section .hw-panel-meta {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--hw-text);
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: all 0.25s ease;
+  gap: 8px;
 }
 
-.hw-infra-section .hw-card:hover .hw-badge {
-  background: #ffedd5;
-  color: #9a3412;
-  border-color: #fdba74;
+.hw-infra-section .hw-panel-meta i {
+  color: var(--hw-accent);
+  font-size: 12px;
 }
 
+/* Phones: no pinning — a plain stacked list reads better on small screens */
 @media (max-width: 767px) {
-  .hw-infra-section {
-    padding: 65px 0 75px 0;
+  .hw-infra-section .hw-showcase-frame {
+    padding: 56px 0 64px;
   }
-  .hw-infra-section .hw-title-glow {
-    font-size: 28px;
-  }
-  .hw-gradient-beam-wrapper {
-    height: 240px;
+  .hw-infra-section .hw-aurora::after {
+    background: rgba(255, 255, 255, 0.5);
   }
   .hw-infra-section .hw-stage {
-    height: 180px;
+    grid-template-columns: 1fr;
   }
-  .hw-infra-section .hw-stage-img {
-    max-height: 120px;
+  .hw-infra-section .hw-lead {
+    display: block;
   }
-  .hw-infra-section .hw-body {
-    padding: 20px;
+  .hw-infra-section .hw-intro {
+    margin-bottom: 40px;
+  }
+  .hw-infra-section .hw-names {
+    display: none;
+  }
+  .hw-infra-section .hw-panels {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .hw-infra-section .hw-panel,
+  .hw-infra-section .hw-panel.is-active {
+    width: 100%;
+    opacity: 1;
+    visibility: visible;
+  }
+  .hw-infra-section .hw-panel .hw-panel-media img,
+  .hw-infra-section .hw-panel .hw-panel-title,
+  .hw-infra-section .hw-panel .hw-panel-desc,
+  .hw-infra-section .hw-panel .hw-panel-meta {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+  .hw-infra-section .hw-panel-media {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+  .hw-infra-section .hw-panel-media img {
+    right: 0;
+    top: 0;
+    margin: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    -webkit-box-reflect: unset;
+  }
+  .hw-infra-section .hw-panel-media--square img {
+    height: auto;
+    bottom: 0;
+  }
+  .hw-infra-section .hw-panel-media--fit img {
+    max-width: 100%;
+  }
+  .hw-infra-section .hw-panel-caption {
+    margin-top: 16px;
+  }
+  .hw-infra-section .hw-panel-title {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hw-infra-section .hw-name,
+  .hw-infra-section .hw-panel,
+  .hw-infra-section .hw-panel.is-active,
+  .hw-infra-section .hw-panel *,
+  .hw-infra-section .hw-aurora-canvas {
+    transition: none !important;
+  }
+  .hw-infra-section .hw-panel:not(.is-active) .hw-panel-media img,
+  .hw-infra-section .hw-panel:not(.is-active) .hw-panel-title,
+  .hw-infra-section .hw-panel:not(.is-active) .hw-panel-desc,
+  .hw-infra-section .hw-panel:not(.is-active) .hw-panel-meta {
+    transform: none;
+    filter: none;
   }
 }
 
@@ -3885,4 +3977,19 @@ body.puzzle-active {
   #puzzleOverlay .headline { font-size: 19px; }
   #puzzleOverlay .subhead { font-size: 11.5px; margin-top: 2px; }
   #puzzleOverlay .footer-wrap { min-height: 26px; }
+}
+
+/* Smooth scroll (Lenis base rules, home page) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }

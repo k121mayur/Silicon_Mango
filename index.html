@@ -57,7 +57,8 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
     />
-    <link rel="stylesheet" href="style.css?v=2.3" />
+    <link rel="stylesheet" href="style.css?v=3.17" />
+    <link rel="stylesheet" href="site-header.css?v=1" />
 
     <!-- NoScript Fallback: Crawlers and No-JS users bypass overlay immediately -->
     <noscript>
@@ -133,7 +134,7 @@
     </script>
 
     <!-- Interactive NGO Ecosystem Puzzle Gateway Overlay -->
-    <div id="puzzleOverlay" role="dialog" aria-modal="true" aria-label="NGO Ecosystem Interactive Puzzle Gateway">
+    <div id="puzzleOverlay" data-lenis-prevent role="dialog" aria-modal="true" aria-label="NGO Ecosystem Interactive Puzzle Gateway">
       <!-- Skip to website option for accessibility & returning visitors -->
       <button id="skipPuzzleBtn" class="puzzle-skip-btn" type="button" aria-label="Skip to main website">
         Skip to website &rarr;
@@ -229,7 +230,118 @@
         </div>
       </footer>
     </div>
-    <!-- Navbar & Hero Container (Full-Bleed Edge-to-Edge) -->
+    <!-- Header icons -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <symbol id="ic-website" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity="0.14" stroke="none" d="M2.75 6.5A2.5 2.5 0 0 1 5.25 4h13.5a2.5 2.5 0 0 1 2.5 2.5V9H2.75z"></path><rect x="2.75" y="4" width="18.5" height="16" rx="2.5"></rect><path d="M2.75 9h18.5"></path><circle style="color: var(--amber)" cx="5.75" cy="6.5" r="0.85" fill="currentColor" stroke="none"></circle><circle cx="8.35" cy="6.5" r="0.85" fill="currentColor" stroke="none"></circle><rect fill="currentColor" fill-opacity="0.14" stroke="none" x="6" y="12" width="6.5" height="5" rx="1"></rect><rect x="6" y="12" width="6.5" height="5" rx="1"></rect><path d="M15.5 12.5h3M15.5 15h3M15.5 17.5h1.75"></path></symbol>
+      <symbol id="ic-software" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect fill="currentColor" fill-opacity="0.14" stroke="none" x="2.75" y="3.75" width="18.5" height="13.5" rx="2.5"></rect><rect x="2.75" y="3.75" width="18.5" height="13.5" rx="2.5"></rect><path d="M8.5 21h7M12 17.25V21"></path><path d="M7.25 13.75v-2.5M10.5 13.75V9.5M13.75 13.75v-1.75"></path><path style="color: var(--amber)" d="M17 13.75V7.25"></path></symbol>
+      <symbol id="ic-automation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.75" y="3.75" width="6.5" height="6.5" rx="1.75"></rect><rect fill="currentColor" fill-opacity="0.14" stroke="none" x="14.75" y="13.75" width="6.5" height="6.5" rx="1.75"></rect><rect x="14.75" y="13.75" width="6.5" height="6.5" rx="1.75"></rect><path d="M9.25 7h6.25a2.5 2.5 0 0 1 2.5 2.5v4.25"></path><path style="color: var(--amber)" d="M7 13.25 4.75 17h3.5l-2.25 3.75"></path></symbol>
+      <symbol id="ic-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect fill="currentColor" fill-opacity="0.14" stroke="none" x="5.75" y="5.75" width="12.5" height="12.5" rx="2.5"></rect><rect x="5.75" y="5.75" width="12.5" height="12.5" rx="2.5"></rect><path d="M9.5 2.75v3M14.5 2.75v3M9.5 18.25v3M14.5 18.25v3M2.75 9.5h3M2.75 14.5h3M18.25 9.5h3M18.25 14.5h3"></path><path style="color: var(--amber)" d="M12 8.5l.95 2.55 2.55.95-2.55.95L12 15.5l-.95-2.55L8.5 12l2.55-.95z" fill="currentColor" stroke="none"></path></symbol>
+      <symbol id="ic-hardware" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.25" y="3.75" width="17.5" height="7" rx="2"></rect><rect fill="currentColor" fill-opacity="0.14" stroke="none" x="3.25" y="13.25" width="17.5" height="7" rx="2"></rect><rect x="3.25" y="13.25" width="17.5" height="7" rx="2"></rect><circle style="color: var(--amber)" cx="7" cy="7.25" r="1" fill="currentColor" stroke="none"></circle><circle cx="7" cy="16.75" r="1" fill="currentColor" stroke="none"></circle><path d="M11 7.25h6M11 16.75h6"></path></symbol>
+      <symbol id="ic-opensource" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle fill="currentColor" fill-opacity="0.14" stroke="none" cx="6.5" cy="5.5" r="2.25"></circle><circle cx="6.5" cy="5.5" r="2.25"></circle><circle cx="6.5" cy="18.5" r="2.25"></circle><path d="M6.5 7.75v8.5"></path><path d="M17.5 10.75c0 3.9-3.6 4.2-8.9 6.4"></path><circle style="color: var(--amber)" cx="17.5" cy="8.5" r="2.25"></circle></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+    </svg>
+
+    <!-- Header: plain text at the top, frosted glass once scrolled; hides while scrolling down -->
+    <header class="svc-header" id="svcHeader" data-dark-top>
+      <div class="svc-container">
+        <nav class="svc-nav" aria-label="Primary Navigation">
+          <a class="svc-brand" href="index.html">
+            <img src="images/logo 1.png" alt="" width="40" height="40" />
+            <span class="svc-brand-name">Silicon Mango</span>
+          </a>
+
+          <ul class="svc-nav-links">
+            <li><a href="index.html" aria-current="page">Home</a></li>
+            <li class="svc-nav-item--menu">
+              <button type="button" class="svc-nav-trigger" aria-expanded="false" aria-controls="svcServicesMenu">
+                Services <svg class="i" aria-hidden="true"><use href="#i-chevron-down" /></svg>
+              </button>
+              <div class="svc-mega" id="svcServicesMenu">
+                <ul class="svc-mega-grid">
+                  <li>
+                    <a href="/services/website-development.html">
+                      <svg class="svc-mega-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-website" /></svg>
+                      <span><strong>Website Development</strong><span>Donor-ready sites with 80G pages and online giving</span></span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/services/software-development.html">
+                      <svg class="svc-mega-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-software" /></svg>
+                      <span><strong>Software Development</strong><span>Custom portals and MIS built around your programs</span></span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/services/workflow-automation.html">
+                      <svg class="svc-mega-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-automation" /></svg>
+                      <span><strong>Workflow Automation</strong><span>Receipts, reports and admin that run themselves</span></span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/services/ai-solutions.html">
+                      <svg class="svc-mega-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-ai" /></svg>
+                      <span><strong>AI Solutions</strong><span>Private AI that works on your own data</span></span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/services/hardware-solutions.html">
+                      <svg class="svc-mega-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-hardware" /></svg>
+                      <span><strong>Hardware Solutions</strong><span>On-premise servers and office infrastructure</span></span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/services/open-source-deployment.html">
+                      <svg class="svc-mega-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-opensource" /></svg>
+                      <span><strong>Open Source Deployment</strong><span>Enterprise tools without licence fees</span></span>
+                    </a>
+                  </li>
+                </ul>
+                <a class="svc-mega-all" href="services.html#our-services">See all services <svg class="i" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
+              </div>
+            </li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Resources</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li>
+              <a href="https://academy.siliconmango.in" target="_blank" rel="noopener">
+                Academy <svg class="i svc-ext" aria-hidden="true"><use href="#i-arrow-up-right" /></svg><span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          </ul>
+
+          <a href="contact.html" class="svc-btn svc-nav-cta svc-nav-cta-desktop">Enquire Now</a>
+          <a href="contact.html" class="svc-btn svc-nav-cta svc-nav-cta-mobile">Enquire Now</a>
+          <button
+            type="button"
+            class="svc-menu-btn"
+            aria-controls="svcMobileMenu"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <svg class="i i-menu" aria-hidden="true"><use href="#i-menu" /></svg>
+            <svg class="i i-close" aria-hidden="true"><use href="#i-x" /></svg>
+          </button>
+        </nav>
+
+        <div class="svc-mobile-menu" id="svcMobileMenu">
+          <div>
+            <ul>
+              <li><a href="index.html" aria-current="page">Home</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="blog.html">Resources</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="https://academy.siliconmango.in" target="_blank" rel="noopener">Academy <svg class="i svc-ext" aria-hidden="true"><use href="#i-arrow-up-right" /></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Container (Full-Bleed Edge-to-Edge) -->
     <header class="home-hero-wrapper">
       <div class="nav-bg-img home-hero-bg">
         <!-- Ambient Cinematic Video Background: The Boy Who Harnessed the Wind (2019) -->
@@ -244,55 +356,6 @@
           <source src="images/hero-windmill-loop.mp4" type="video/mp4" />
         </video>
         <div class="hero-video-overlay"></div>
-
-        <nav class="navbar navbar-expand-lg navbar-dark pl-3 pl-md-5 pr-0 pt-3">
-          <a class="navbar-brand d-flex align-items-center" href="index.html">
-            <img src="images/logo 1.png" alt="Silicon Mango Logo" class="logo-h" />
-            <div class="brand-text-wrapper">
-              <span class="head-text">Silicon Mango</span>
-              <span class="brand-tagline">10x Better <span class="tagline-pipe">|</span> 10x Cheaper</span>
-            </div>
-          </a>
-          <button
-            class="navbar-toggler mr-3 mr-lg-0"
-            type="button"
-            data-toggle="collapse"
-            data-target="#navbarNav"
-            aria-controls="navbarNav"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ml-auto bg-clr">
-              <li class="nav-item menu-head">
-                <a class="nav-link active" href="index.html">Home</a>
-              </li>
-              <li class="nav-item menu-head">
-                <a class="nav-link" href="services.html">Services</a>
-              </li>
-              <li class="nav-item menu-head">
-                <a class="nav-link" href="about.html">About Us</a>
-              </li>
-              <li class="nav-item menu-head">
-                <a class="nav-link" href="blog.html">Resources</a>
-              </li>
-              <li class="nav-item menu-head">
-                <a class="nav-link" href="contact.html">Contact Us</a>
-              </li>
-              <li class="nav-item menu-head">
-                <a
-                  class="nav-link"
-                  href="https://academy.siliconmango.in"
-                  target="_blank"
-                  rel="noopener"
-                  >Academy</a
-                >
-              </li>
-            </ul>
-          </div>
-        </nav>
 
         <!-- Hero Content -->
         <div class="head-content hero-home-content">
@@ -570,121 +633,58 @@
     </section>
 
     <!-- Section 5: Hardware & Private Infrastructure (Orchid Security Style Parallax Glow) -->
-    <section class="section-padding hw-infra-section" id="hardware-infrastructure">
-      <!-- Scroll-to-Reveal Parallax Gradient Beam (Custom Pure Vector & CSS, No Image) -->
-      <div class="hw-gradient-beam-wrapper" id="hwGradientBeam" aria-hidden="true">
-        <!-- Custom Pure Vector Gradient Beam (Curved Arc with Multi-Stop Photonic Orange Glow) -->
-        <svg class="hw-beam-svg" viewBox="0 0 1024 320" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-          <defs>
-            <radialGradient id="hwGlowCenter" cx="50%" cy="0%" r="60%" fx="50%" fy="0%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
-              <stop offset="12%" stop-color="#fff7ed" stop-opacity="0.98" />
-              <stop offset="28%" stop-color="#fdba74" stop-opacity="0.95" />
-              <stop offset="50%" stop-color="#f97316" stop-opacity="0.75" />
-              <stop offset="75%" stop-color="#ea580c" stop-opacity="0.35" />
-              <stop offset="100%" stop-color="#c2410c" stop-opacity="0" />
-            </radialGradient>
-            <radialGradient id="hwGlowWide" cx="50%" cy="0%" r="85%" fx="50%" fy="0%">
-              <stop offset="0%" stop-color="#fed7aa" stop-opacity="0.85" />
-              <stop offset="30%" stop-color="#fb923c" stop-opacity="0.6" />
-              <stop offset="62%" stop-color="#f97316" stop-opacity="0.25" />
-              <stop offset="100%" stop-color="#ea580c" stop-opacity="0" />
-            </radialGradient>
-            <radialGradient id="hwGlowCore" cx="50%" cy="0%" r="35%" fx="50%" fy="0%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
-              <stop offset="35%" stop-color="#fed7aa" stop-opacity="0.9" />
-              <stop offset="100%" stop-color="#fb923c" stop-opacity="0" />
-            </radialGradient>
-            <filter id="hwGlowBlur" x="-20%" y="-20%" width="140%" height="150%">
-              <feGaussianBlur stdDeviation="14" />
-            </filter>
-            <filter id="hwGlowSoftBlur" x="-30%" y="-30%" width="160%" height="160%">
-              <feGaussianBlur stdDeviation="30" />
-            </filter>
-          </defs>
-          <!-- Broad ambient curved plume -->
-          <path d="M 40 0 Q 512 320 984 0 Z" fill="url(#hwGlowWide)" filter="url(#hwGlowSoftBlur)" opacity="0.85" />
-          <!-- Core luminous arc body -->
-          <path d="M 100 0 Q 512 260 924 0 Z" fill="url(#hwGlowCenter)" filter="url(#hwGlowBlur)" opacity="0.95" />
-          <!-- Hot core lens highlight -->
-          <path d="M 200 0 Q 512 130 824 0 Z" fill="url(#hwGlowCore)" filter="url(#hwGlowBlur)" opacity="0.9" />
-        </svg>
-
-        <div class="hw-beam-ambient"></div>
-      </div>
-
-      <div class="container position-relative" style="z-index: 2;">
-        <div class="section-header text-center hw-header">
-          <span class="section-badge hw-badge-tag">
-            <i class="fas fa-server mr-1"></i> Sovereign Infrastructure
-          </span>
-          <h2 class="section-title hw-title-glow">Affordable On-Premise Infrastructure</h2>
-          <p class="section-subtitle hw-subtitle">
-            Eliminate recurring cloud bills and secure 100% beneficiary data privacy by hosting tools on compact, low-power local hardware in your office.
-          </p>
-        </div>
-
-        <div class="row">
-          <!-- Card 1: NAS Private Cloud Storage -->
-          <div class="col-md-4 mb-4 mb-md-0">
-            <div class="hw-card">
-              <!-- Prominent Hardware Stage -->
-              <div class="hw-stage">
-                <div class="hw-stage-glow"></div>
-                <img src="images/hw-nas-storage.png" alt="NAS Private Cloud Storage Machine" class="hw-stage-img">
-              </div>
-
-              <!-- Card Content Body -->
-              <div class="hw-body">
-                <h3 class="hw-title">NAS Private Cloud Storage</h3>
-                <p class="hw-desc">Your organization's private cloud located right in your office. Replace recurring Google Workspace or Dropbox charges while retaining complete custody of sensitive beneficiary files.</p>
-
-                <div class="hw-impact-box">
-                  <span class="hw-badge"><i class="fas fa-piggy-bank mr-1"></i> Saves &#8377;15,000&ndash;&#8377;40,000/year</span>
+    <section class="hw-infra-section" id="hardware-infrastructure">
+      <!-- Scroll-synced hardware showcase: names left, pinned image + caption right -->
+      <div class="hw-showcase" id="hwShowcase" style="--hw-count: 3;">
+        <div class="hw-showcase-frame">
+          <!-- Aurora Flow background: hidden for now (plain white backdrop); hw-aurora.js no longer loaded -->
+          <div class="hw-aurora" aria-hidden="true"><canvas class="hw-aurora-canvas"></canvas></div>
+          <div class="container hw-showcase-inner">
+            <div class="hw-stage">
+              <!-- Left column: heading, subtitle and names as one block -->
+              <div class="hw-lead">
+                <div class="hw-intro">
+                  <h2 class="hw-intro-title">Affordable On-Premise Infrastructure</h2>
+                  <p class="hw-intro-sub">Eliminate recurring cloud bills and keep 100% of beneficiary data private by hosting tools on compact, low-power hardware in your office.</p>
                 </div>
+                <ol class="hw-names" aria-label="On-premise hardware">
+                  <li><button type="button" class="hw-name is-active" data-index="0" aria-controls="hwPanel0" aria-current="true">NAS Storage</button></li>
+                  <li><button type="button" class="hw-name" data-index="1" aria-controls="hwPanel1">Office Server</button></li>
+                  <li><button type="button" class="hw-name" data-index="2" aria-controls="hwPanel2">Private AI</button></li>
+                </ol>
               </div>
+            <div class="hw-panels">
+              <figure class="hw-panel is-active" id="hwPanel0">
+                <div class="hw-panel-media hw-panel-media--fit">
+                  <img src="images/hw-nas-storage.png" alt="Four-bay NAS storage unit" width="1024" height="512">
+                </div>
+                <figcaption class="hw-panel-caption">
+                  <h3 class="hw-panel-title">NAS Private Cloud Storage</h3>
+                  <p class="hw-panel-desc">Your organization's private cloud, located right in your office. Replace recurring Google Workspace or Dropbox charges while keeping full custody of sensitive beneficiary files.</p>
+                  <p class="hw-panel-meta"><i class="fas fa-piggy-bank" aria-hidden="true"></i> Saves &#8377;15,000&ndash;&#8377;40,000/year</p>
+                </figcaption>
+              </figure>
+              <figure class="hw-panel" id="hwPanel1">
+                <div class="hw-panel-media hw-panel-media--square">
+                  <img src="images/hw-raspberry-pi-trim.png" alt="Compact Raspberry Pi office server" width="905" height="952" loading="lazy">
+                </div>
+                <figcaption class="hw-panel-caption">
+                  <h3 class="hw-panel-title">Raspberry Pi Office Server</h3>
+                  <p class="hw-panel-desc">Compact, low-power hardware that hosts internal tools, local CiviCRM instances or offline inventory systems on your office network.</p>
+                  <p class="hw-panel-meta"><i class="fas fa-plug" aria-hidden="true"></i> Low power &middot; Zero server rent</p>
+                </figcaption>
+              </figure>
+              <figure class="hw-panel" id="hwPanel2">
+                <div class="hw-panel-media hw-panel-media--fit">
+                  <img src="images/hw-gpu-server-trim.png" alt="Rack-mounted GPU AI server" width="978" height="362" loading="lazy">
+                </div>
+                <figcaption class="hw-panel-caption">
+                  <h3 class="hw-panel-title">Private GPU AI Server</h3>
+                  <p class="hw-panel-desc">Run document intelligence, OCR and speech transcription on your own hardware. No per-token API charges, and data never leaves the building.</p>
+                  <p class="hw-panel-meta"><i class="fas fa-lock" aria-hidden="true"></i> 100% beneficiary data privacy</p>
+                </figcaption>
+              </figure>
             </div>
-          </div>
-
-          <!-- Card 2: Raspberry Pi Office Server -->
-          <div class="col-md-4 mb-4 mb-md-0">
-            <div class="hw-card">
-              <!-- Prominent Hardware Stage -->
-              <div class="hw-stage">
-                <div class="hw-stage-glow"></div>
-                <img src="images/hw-raspberry-pi.png" alt="Raspberry Pi Office Server Machine" class="hw-stage-img">
-              </div>
-
-              <!-- Card Content Body -->
-              <div class="hw-body">
-                <h3 class="hw-title">Raspberry Pi Office Server</h3>
-                <p class="hw-desc">Ultra-compact, low-power hardware hosting internal productivity tools, local CiviCRM instances, or offline inventory systems accessible directly on your local office network.</p>
-
-                <div class="hw-impact-box">
-                  <span class="hw-badge"><i class="fas fa-plug mr-1"></i> Low Power &bull; Zero Server Rent</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 3: Private GPU AI Server -->
-          <div class="col-md-4">
-            <div class="hw-card">
-              <!-- Prominent Hardware Stage -->
-              <div class="hw-stage">
-                <div class="hw-stage-glow"></div>
-                <img src="images/hw-gpu-server.png" alt="Private GPU AI Server Machine" class="hw-stage-img">
-              </div>
-
-              <!-- Card Content Body -->
-              <div class="hw-body">
-                <h3 class="hw-title">Private GPU AI Server</h3>
-                <p class="hw-desc">Execute document intelligence, OCR, and speech transcription locally on private hardware. Zero per-token API charges to external providers and airtight donor compliance.</p>
-
-                <div class="hw-impact-box">
-                  <span class="hw-badge"><i class="fas fa-lock mr-1"></i> 100% Beneficiary Data Privacy</span>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -1275,123 +1275,176 @@
       })();
     </script>
 
-    <!-- Scroll-to-Reveal Parallax Effect for Hardware & Private Infrastructure (Orchid Security Style) -->
+    <!-- Hardware showcase: when the section reaches the middle of the screen it holds in
+         place and each scroll step (wheel, trackpad, keys, swipe) reveals the next entry;
+         after the last entry (or before the first, scrolling up) the page scrolls on as normal.
+         The section stays shorter than the viewport, so the neighbouring sections remain in view. -->
     <script>
-      (function initHardwareGlowParallax() {
-        const section = document.getElementById('hardware-infrastructure');
-        const beam = document.getElementById('hwGradientBeam');
-        if (!section || !beam) return;
+      (function initHardwareShowcase() {
+        const frame = document.getElementById('hardware-infrastructure');
+        const showcase = document.getElementById('hwShowcase');
+        if (!frame || !showcase) return;
+        const names = Array.from(showcase.querySelectorAll('.hw-name'));
+        const panels = Array.from(showcase.querySelectorAll('.hw-panel'));
+        const count = panels.length;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const desktop = window.matchMedia('(min-width: 768px)');
+        const STEP_COOLDOWN = 750;   // ms: let each entry finish animating before the next
+        const WHEEL_THRESHOLD = 40;  // px of accumulated wheel delta that counts as a step
+        const GESTURE_GAP = 180;     // ms without wheel events = the next event starts a new gesture
+        let current = 0;
+        let lastStep = 0;
+        let wheelAcc = 0;
+        let lastWheelAt = 0;
+        let gestureUsed = false;     // this gesture (incl. trackpad momentum) already moved an entry
 
-        // Check reduced motion preference
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (prefersReducedMotion) {
-          beam.style.opacity = '1';
-          beam.style.transform = 'translateX(-50%) translateY(0) scale(1, 1)';
-          return;
+        function setActive(index) {
+          if (index === current) return;
+          const forward = index > current;
+          const outgoing = panels[current];
+          const incoming = panels[index];
+          current = index;
+
+          names.forEach(function (btn, i) {
+            const on = i === index;
+            btn.classList.toggle('is-active', on);
+            if (on) btn.setAttribute('aria-current', 'true');
+            else btn.removeAttribute('aria-current');
+          });
+
+          // Place the incoming item on the side it should enter from (below when
+          // moving forward, above when moving back) without animating, then let it glide in.
+          incoming.classList.add('is-prep');
+          incoming.style.setProperty('--hw-shift', forward ? '1' : '-1');
+          void incoming.offsetWidth;
+          incoming.classList.remove('is-prep');
+
+          outgoing.style.setProperty('--hw-shift', forward ? '-1' : '1');
+          outgoing.classList.remove('is-active');
+          incoming.classList.add('is-active');
         }
 
-        let currentOpacity = 0;
-        let currentScaleX = 0.65;
-        let currentScaleY = 0.08;
-        let currentTranslateY = -28;
+        function headerHeight() {
+          return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 72;
+        }
 
-        let targetOpacity = 0;
-        let targetScaleX = 0.65;
-        let targetScaleY = 0.08;
-        let targetTranslateY = -28;
+        // Distance (px) of the section's centre from the centre of the visible area below the header.
+        function offsetFromCentre() {
+          const r = frame.getBoundingClientRect();
+          const header = headerHeight();
+          const viewCentre = header + (window.innerHeight - header) / 2;
+          return r.top + r.height / 2 - viewCentre;
+        }
 
-        let lastScrollY = window.pageYOffset || document.documentElement.scrollTop;
-        let isTicking = false;
-        let isInView = false;
+        function centreSection(smooth) {
+          const y = window.pageYOffset + offsetFromCentre();
+          if (window.smLenis) window.smLenis.scrollTo(y, { immediate: !smooth || reduceMotion, duration: 0.9 });
+          else window.scrollTo({ top: y, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
+        }
 
-        function updatePositions() {
-          const rect = section.getBoundingClientRect();
-          const winHeight = window.innerHeight || document.documentElement.clientHeight;
-          const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
+        // Is the section close enough to the middle to take over this scroll step?
+        function inZone(dir) {
+          const off = offsetFromCentre();
+          const zone = window.innerHeight * 0.22;
+          // Scrolling down: engage once the centre has come up to (or just past) the middle.
+          // Scrolling up: engage once it has come down to (or just past) the middle.
+          return dir > 0 ? off <= zone && off >= -zone : off >= -zone && off <= zone;
+        }
 
-          // Track scroll direction & instantaneous delta
-          const scrollDelta = currentScrollY - lastScrollY;
-          lastScrollY = currentScrollY;
+        // Handle one scroll intent. `delta` is the wheel delta in px, or null for discrete
+        // inputs (keys, swipes). Returns true if the showcase consumed it.
+        function handleStep(dir, delta, freshGesture) {
+          if (!desktop.matches || !dir) return false;
+          const canMove = dir > 0 ? current < count - 1 : current > 0;
+          if (!canMove || !inZone(dir)) { wheelAcc = 0; return false; }
 
-          // Bound delta to prevent huge jumps on instant anchor clicks
-          const clampedDelta = Math.max(-25, Math.min(25, scrollDelta));
+          const now = performance.now();
+          if (freshGesture) gestureUsed = false;
 
-          // Check if section is anywhere near the viewport
-          if (rect.bottom < -120 || rect.top > winHeight + 120) {
-            isInView = false;
-            targetOpacity = 0;
+          // Hold while the section settles or the previous entry animates.
+          if (now - lastStep < STEP_COOLDOWN) { wheelAcc = 0; return true; }
+
+          // First contact: settle the section into the middle of the screen.
+          if (Math.abs(offsetFromCentre()) > 6) {
+            centreSection(true);
+            lastStep = now;
+            gestureUsed = true;
+            wheelAcc = 0;
+            return true;
+          }
+
+          if (delta !== null) {
+            // A trackpad swipe keeps sending momentum events; it only moves one entry,
+            // unless the stream goes on long enough to be a deliberate continued scroll.
+            if (gestureUsed && now - lastStep < 1400) return true;
+            wheelAcc += delta;
+            if (Math.abs(wheelAcc) < WHEEL_THRESHOLD) return true;
+          }
+          wheelAcc = 0;
+          lastStep = now;
+          gestureUsed = true;
+          setActive(current + dir);
+          return true;
+        }
+
+        window.addEventListener('wheel', function (e) {
+          if (e.ctrlKey) return; // pinch-zoom
+          const now = performance.now();
+          const fresh = now - lastWheelAt > GESTURE_GAP;
+          lastWheelAt = now;
+          // deltaMode 1 = lines (some mice): convert to px
+          const delta = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+          if (handleStep(Math.sign(delta), delta, fresh)) {
+            e.preventDefault();
+            // Keep the smooth-scroll layer (registered later) from also moving the page.
+            e.stopImmediatePropagation();
+          }
+        }, { passive: false });
+
+        window.addEventListener('keydown', function (e) {
+          const t = e.target;
+          if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+          let dir = 0;
+          if (e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) dir = 1;
+          else if (e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) dir = -1;
+          if (dir && handleStep(dir, null, true)) e.preventDefault();
+        });
+
+        // Touch (tablets in desktop layout): one swipe = one entry.
+        let touchY = null;
+        window.addEventListener('touchstart', function (e) { touchY = e.touches[0].clientY; }, { passive: true });
+        window.addEventListener('touchmove', function (e) {
+          if (touchY === null) return;
+          const dy = touchY - e.touches[0].clientY;
+          if (Math.abs(dy) < 30) {
+            if (inZone(Math.sign(dy) || 1) && desktop.matches &&
+                (dy > 0 ? current < count - 1 : current > 0)) e.preventDefault();
             return;
           }
+          if (handleStep(Math.sign(dy), null, true)) e.preventDefault();
+          touchY = e.touches[0].clientY;
+        }, { passive: false });
+        window.addEventListener('touchend', function () { touchY = null; }, { passive: true });
 
-          isInView = true;
+        // If the section is passed by other means (scrollbar drag, anchor link), keep the
+        // state sensible: past it -> last entry showing, before it -> first entry.
+        window.addEventListener('scroll', function () {
+          if (!desktop.matches) return;
+          const off = offsetFromCentre();
+          const far = window.innerHeight * 0.45;
+          if (off < -far && current !== count - 1) setActive(count - 1);
+          else if (off > far && current !== 0) setActive(0);
+        }, { passive: true });
 
-          // Progress calculation:
-          // When section top is at window bottom: progress = 0
-          // When section top reaches 18% from top of window: progress = 1
-          const startReveal = winHeight * 0.98;
-          const fullReveal = winHeight * 0.18;
-          const totalDist = startReveal - fullReveal;
-          const distFromStart = startReveal - rect.top;
-
-          const progress = Math.max(0, Math.min(1.4, distFromStart / totalDist));
-
-          // Smooth opacity bloom
-          targetOpacity = Math.min(1, Math.pow(Math.max(0, progress), 1.08));
-
-          // DIRECTIONAL PARALLAX & REVEAL:
-          // When scrolling DOWN:
-          // 1. scaleY expands downwards from 0.08 to 1.15 ("opens downwards")
-          // 2. translateY shifts downwards from -28px to +35px
-          // 3. scaleX widens horizontally from 0.65 to 1.02
-          //
-          // When scrolling UP:
-          // 1. progress decreases -> scaleY shrinks back upwards toward 0.08 ("goes upwards")
-          // 2. translateY retracts back upwards toward -28px
-          // 3. opacity fades smoothly back to 0
-          const directionalBias = clampedDelta * 0.35;
-
-          targetScaleY = Math.max(0.06, Math.min(1.18, 0.08 + (progress * 0.98) + (clampedDelta > 0 ? 0.04 : -0.04)));
-          targetScaleX = Math.max(0.65, Math.min(1.03, 0.65 + (progress * 0.35)));
-          targetTranslateY = (-28 + (progress * 52)) + directionalBias;
-        }
-
-        function loop() {
-          if (isInView) {
-            // Silky 60fps lerp interpolation
-            currentOpacity += (targetOpacity - currentOpacity) * 0.14;
-            currentScaleX += (targetScaleX - currentScaleX) * 0.14;
-            currentScaleY += (targetScaleY - currentScaleY) * 0.14;
-            currentTranslateY += (targetTranslateY - currentTranslateY) * 0.14;
-
-            beam.style.opacity = currentOpacity.toFixed(3);
-            beam.style.transform = `translateX(-50%) translateY(${currentTranslateY.toFixed(2)}px) scale(${currentScaleX.toFixed(3)}, ${currentScaleY.toFixed(3)})`;
-          } else if (currentOpacity > 0.01) {
-            currentOpacity += (0 - currentOpacity) * 0.15;
-            beam.style.opacity = currentOpacity.toFixed(3);
-          }
-
-          isTicking = false;
-        }
-
-        function onScrollOrResize() {
-          updatePositions();
-          if (!isTicking) {
-            isTicking = true;
-            requestAnimationFrame(loop);
-          }
-        }
-
-        window.addEventListener('scroll', onScrollOrResize, { passive: true });
-        window.addEventListener('resize', onScrollOrResize, { passive: true });
-
-        // Initial setup
-        updatePositions();
-        currentOpacity = targetOpacity;
-        currentScaleX = targetScaleX;
-        currentScaleY = targetScaleY;
-        currentTranslateY = targetTranslateY;
-        beam.style.opacity = currentOpacity.toFixed(3);
-        beam.style.transform = `translateX(-50%) translateY(${currentTranslateY.toFixed(2)}px) scale(${currentScaleX.toFixed(3)}, ${currentScaleY.toFixed(3)})`;
+        // Clicking a name shows that entry and settles the section in the middle.
+        names.forEach(function (btn, i) {
+          btn.addEventListener('click', function () {
+            if (!desktop.matches) return;
+            setActive(i);
+            lastStep = performance.now();
+            centreSection(true);
+          });
+        });
       })();
     </script>
 
@@ -1925,6 +1978,27 @@
           }
         });
       })();
+    </script>
+
+    <script src="site.js?v=3.3" defer></script>
+    <!-- Smooth scroll (Lenis), same feel as the services page -->
+    <script type="module">
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      if (!reduceMotion && finePointer) {
+        try {
+          const { default: Lenis } = await import("https://cdn.jsdelivr.net/npm/lenis@1.3.30/+esm");
+          const lenis = new Lenis({ autoRaf: true, lerp: 0.1, anchors: { offset: -90 } });
+          window.smLenis = lenis;
+          // Pause while the puzzle gateway is covering the page.
+          const sync = () =>
+            document.body.classList.contains("puzzle-active") ? lenis.stop() : lenis.start();
+          sync();
+          new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+        } catch (e) {
+          /* native scrolling is fine */
+        }
+      }
     </script>
   </body>
 </html>
