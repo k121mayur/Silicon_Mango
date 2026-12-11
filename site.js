@@ -23,6 +23,7 @@
       var stack = document.elementsFromPoint ? document.elementsFromPoint(4, y) : [];
       for (var i = 0; i < stack.length; i++) {
         if (header.contains(stack[i])) continue;
+        if (stack[i].closest && stack[i].closest("#puzzleOverlay")) continue; // intro overlay sits above the page until dismissed
         for (var n = stack[i]; n && n.nodeType === 1; n = n.parentElement) {
           var m = getComputedStyle(n).backgroundColor.match(/[\d.]+/g);
           if (!m) continue;

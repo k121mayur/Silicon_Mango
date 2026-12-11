@@ -1452,7 +1452,7 @@ body.svc-page {
   background: none;
   color: var(--nav-soft);
   font: inherit;
-  font-size: 14.5px;
+  font-size: 15.5px;
   font-weight: 500;
   letter-spacing: -0.005em;
   cursor: pointer;
@@ -1670,3 +1670,4 @@ body.svc-page {
 .svc-pillar--featured .svc-pillar-title {
   margin-top: 20px;
 }
+

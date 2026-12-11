@@ -58,7 +58,7 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
     />
     <link rel="stylesheet" href="style.css?v=3.38" />
-    <link rel="stylesheet" href="site-header.css?v=5" />
+    <link rel="stylesheet" href="site-header.css?v=11" />
     <link rel="stylesheet" href="site-footer.css?v=2" />
     <link rel="stylesheet" href="org-logos.css?v=3" />
 
@@ -1430,10 +1430,12 @@
           if (immediate) {
             overlayEl.style.display = 'none';
             overlayEl.classList.add('puzzle-dismissed');
+            window.dispatchEvent(new Event('scroll'));
           } else {
             overlayEl.classList.add('puzzle-dismissed');
             setTimeout(function () {
               overlayEl.style.display = 'none';
+              window.dispatchEvent(new Event('scroll')); // let the header re-check what's behind it
             }, 850);
           }
         }
@@ -1799,7 +1801,7 @@
       })();
     </script>
 
-    <script src="site.js?v=3.4" defer></script>
+    <script src="site.js?v=3.9" defer></script>
     <!-- Smooth scroll (Lenis), same feel as the services page -->
     <script type="module">
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

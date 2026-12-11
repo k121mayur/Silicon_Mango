@@ -415,7 +415,7 @@
   background: none;
   color: var(--nav-soft);
   font: inherit;
-  font-size: 14.5px;
+  font-size: 15.5px;
   font-weight: 500;
   letter-spacing: -0.005em;
   cursor: pointer;
@@ -618,3 +618,17 @@
 .home-hero-bg {
   padding-top: 80px;
 }
+
+/* Home hero: soft dark fade at the top of the video so the white navbar reads cleanly */
+.home-hero-bg::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(rgba(6, 9, 13, 0.7), rgba(6, 9, 13, 0));
+}
+
