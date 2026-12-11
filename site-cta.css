@@ -1,0 +1,357 @@
+/* ==========================================================================
+   Silicon Mango: sunset call to action + night footer (site-cta.css)
+   Self-contained: load after the page stylesheet and site-footer.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   Sunset call to action, shared by the home and About pages
+   A sunset seen through reeded glass, rising out of the white section above:
+   pale gold deepening through
+   orange and brick red into black, softened by faint vertical reeds. It is
+   the same sun as the sunrise in section 3, setting, and hands off to the
+   black footer.
+   ========================================================================== */
+/* The sky. .ct-sky gives any section the sunset backdrop on its own (the
+   Services page puts it behind its enquiry form); .ct-section is the full
+   call to action and includes it. */
+.ct-section,
+.ct-sky {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* The sunrise's own colours (section 3), read from rim to core and then
+     on into the night: gold, amber, orange, brick red, black */
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #fff8ee 4%,
+    #fde6c2 9%,
+    #f9cf8c 13%,
+    #f2b562 17%,
+    #ec9c48 21%,
+    #e58f32 24%,
+    #d8702e 28%,
+    #c64a2c 32%,
+    #b8322c 37%,
+    #8e2622 46%,
+    #561713 57%,
+    #240907 69%,
+    #080202 82%,
+    #000000 100%
+  );
+}
+
+.ct-section {
+  --ct-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ct-orange: #e58f32;
+  padding: 184px 0 88px;
+  color: #ffffff;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* The reeds: light and dark vertical bands at three different pitches,
+   blurred so they read as glass rather than stripes. They fade out toward
+   the black so the contact row sits on a calm ground. */
+.ct-section::before,
+.ct-sky::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -20px -40px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.13) 0 3px, transparent 3px 11px, rgba(0, 0, 0, 0.1) 11px 15px, transparent 15px 26px),
+    repeating-linear-gradient(90deg, transparent 0 17px, rgba(255, 255, 255, 0.08) 17px 24px, transparent 24px 41px, rgba(0, 0, 0, 0.07) 41px 47px, transparent 47px 67px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0 22px, transparent 22px 58px, rgba(255, 255, 255, 0.06) 58px 70px, transparent 70px 113px);
+  filter: blur(10px);
+  mix-blend-mode: overlay;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 14%, #000 30%, #000 50%, transparent 78%);
+  mask-image: linear-gradient(180deg, transparent 0%, transparent 14%, #000 30%, #000 50%, transparent 78%);
+  pointer-events: none;
+}
+
+/* Darker sides keep the light pooled in the middle, like the reference glow */
+.ct-section::after,
+.ct-sky::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 0%, transparent 45%, rgba(0, 0, 0, 0.28) 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 26%, #000 46%);
+  mask-image: linear-gradient(180deg, transparent 0%, transparent 26%, #000 46%);
+  pointer-events: none;
+}
+
+.ct-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.ct-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 32px 64px;
+  align-items: end;
+}
+
+.ct-heading {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.2rem, 4.6vw, 4rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+  color: #ffffff;
+  text-wrap: balance;
+  text-shadow: 0 1px 24px rgba(90, 20, 0, 0.18);
+}
+
+.ct-lead {
+  max-width: 400px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #ffffff;
+  text-wrap: pretty;
+  text-shadow: 0 1px 12px rgba(90, 20, 0, 0.35);
+}
+
+.ct-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 56px;
+  margin-top: 28px;
+  padding: 0 8px 0 28px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #10201b;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow: 0 10px 30px -12px rgba(60, 10, 0, 0.55);
+  transition: background-color 0.2s ease, box-shadow 0.3s var(--ct-ease), transform 0.15s ease;
+}
+/* Outlined ring at the end of the pill. On hover the ring firms up and
+   swells a little, and the arrow passes through it: the visible one leaves
+   to the right while its twin enters from the left. */
+.ct-btn-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(16, 32, 27, 0.18);
+  color: #10201b;
+  transition: transform 0.5s var(--ct-ease), border-color 0.3s ease;
+}
+.ct-btn-arrow {
+  position: relative;
+  display: block;
+  width: 16px;
+  height: 12px;
+  overflow: hidden;
+}
+.ct-btn-arrow svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.ct-btn-arrow svg + svg {
+  transform: translateX(-130%);
+}
+.ct-btn:hover {
+  background: #fff7ed;
+  color: #10201b;
+  text-decoration: none;
+  box-shadow: 0 14px 36px -12px rgba(60, 10, 0, 0.7);
+}
+.ct-btn:hover .ct-btn-icon,
+.ct-btn:focus-visible .ct-btn-icon {
+  transform: scale(1.08);
+  border-color: #10201b;
+}
+.ct-btn:hover .ct-btn-arrow svg,
+.ct-btn:focus-visible .ct-btn-arrow svg {
+  transform: translateX(130%);
+}
+.ct-btn:hover .ct-btn-arrow svg + svg,
+.ct-btn:focus-visible .ct-btn-arrow svg + svg {
+  transform: translateX(0);
+}
+.ct-btn:active {
+  transform: scale(0.98);
+}
+.ct-btn:focus {
+  outline: none;
+}
+.ct-btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.6), 0 0 0 5px #ffffff;
+}
+
+/* Optional second route, kept as a quiet text link beside the button */
+.ct-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 28px;
+}
+.ct-actions .ct-btn {
+  margin-top: 0;
+}
+.ct-textlink {
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.2s ease;
+}
+.ct-textlink:hover {
+  color: #ffffff;
+  text-decoration-color: #ffffff;
+}
+.ct-textlink:focus {
+  outline: none;
+}
+.ct-textlink:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* Direct contacts: three cells under a hairline, split by short rules */
+.ct-contacts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 72px 0 0;
+  padding: 36px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  list-style: none;
+}
+.ct-contacts li {
+  min-width: 0;
+  padding: 2px 32px;
+}
+.ct-contacts li:first-child {
+  padding-left: 0;
+}
+.ct-contacts li + li {
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.ct-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ct-link,
+.ct-value {
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+.ct-link {
+  text-decoration: none;
+  background: linear-gradient(var(--ct-orange), var(--ct-orange)) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.35s var(--ct-ease);
+}
+.ct-link:hover {
+  color: #ffffff;
+  text-decoration: none;
+  background-size: 100% 1px;
+}
+.ct-link:focus {
+  outline: none;
+}
+.ct-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (max-width: 767.98px) {
+  .ct-section {
+    padding: 168px 0 80px;
+    /* Stacked content runs long, so the sky is measured from the top: the
+       gold stays above the heading and the text sits on brick red */
+    background: linear-gradient(
+      180deg,
+      #ffffff 0,
+      #fff8ee 24px,
+      #fde6c2 52px,
+      #f9cf8c 74px,
+      #f2b562 92px,
+      #ec9c48 104px,
+      #e58f32 114px,
+      #d8702e 130px,
+      #c64a2c 148px,
+      #b8322c 172px,
+      #8e2622 320px,
+      #561713 450px,
+      #240907 590px,
+      #080202 720px,
+      #000000 100%
+    );
+  }
+  .ct-main {
+    grid-template-columns: 1fr;
+  }
+  .ct-contacts {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 64px;
+    padding-top: 32px;
+  }
+  .ct-contacts li,
+  .ct-contacts li + li {
+    padding: 0;
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-btn,
+  .ct-btn-icon,
+  .ct-btn-arrow svg,
+  .ct-link {
+    transition: none;
+  }
+}
+
+/* Night footer: add .svc-footer--night to the footer of a page that ends
+   with the sunset CTA. It continues on the same black, with warm greys and
+   the sunset's amber in place of the navy and cyan used on other pages */
+.svc-footer--night {
+  --footer-bg: #000000;
+  --footer-text: #a8a29e;
+  --footer-link: #e7e5e4;
+  --footer-link-hover: #e5ae3d;
+  --footer-accent: #e58f32;
+  --footer-line: rgba(255, 255, 255, 0.1);
+  border-top: 0;
+  padding-top: 56px;
+}
+.svc-footer--night .svc-social:hover {
+  color: #000000;
+}

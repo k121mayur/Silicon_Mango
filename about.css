@@ -133,19 +133,6 @@ body.ab-page {
 .ab-btn--ghost:hover {
   border-color: var(--ink);
 }
-.ab-btn--ghost-dark {
-  border-color: rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--on-dark);
-}
-.ab-btn--ghost-dark:hover {
-  border-color: rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
-}
-.ab-cta .ab-btn:focus-visible {
-  outline-color: #fff;
-}
 
 /* --------------------------------------------------------------------------
    Hero
@@ -442,32 +429,6 @@ body.ab-page {
 }
 
 /* --------------------------------------------------------------------------
-   Closing call to action
-   -------------------------------------------------------------------------- */
-.ab-cta {
-  padding-top: 0;
-}
-.ab-cta-box {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px 48px;
-  padding: 64px;
-  background: var(--forest-950);
-  color: var(--on-dark);
-}
-.ab-cta-title {
-  max-width: 18ch;
-  font-size: clamp(1.9rem, 3.2vw, 2.9rem);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.04em;
-  color: #fff;
-  text-wrap: balance;
-}
-
-/* --------------------------------------------------------------------------
    Scroll reveal (only when JS opts in)
    -------------------------------------------------------------------------- */
 .ab-motion [data-reveal] {
@@ -525,9 +486,6 @@ body.ab-page {
   .ab-value:last-child {
     grid-column: span 2;
   }
-  .ab-cta-box {
-    padding: 48px 40px;
-  }
 }
 
 @media (max-width: 767.98px) {
@@ -565,14 +523,10 @@ body.ab-page {
   .ab-prose p {
     text-align: left; /* narrow columns justify badly */
   }
-  .ab-cta-box {
-    padding: 40px 28px;
-  }
   .ab-actions {
     width: 100%;
   }
-  .ab-hero-side .ab-actions .ab-btn,
-  .ab-cta-box .ab-btn {
+  .ab-hero-side .ab-actions .ab-btn {
     flex: 1 1 auto;
   }
 }

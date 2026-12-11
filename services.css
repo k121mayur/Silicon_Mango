@@ -1645,6 +1645,18 @@ body.svc-page {
 .svc-pillars + #conversion-zone {
   padding-top: 0;
 }
+/* With the sunset behind the enquiry tiles (site-cta.css .ct-sky), the sky
+   needs room to rise out of the white above before the tiles begin */
+.svc-pillars + #conversion-zone.svc-convert-sky {
+  padding-top: 200px;
+  padding-bottom: 120px;
+}
+@media (max-width: 767.98px) {
+  .svc-pillars + #conversion-zone.svc-convert-sky {
+    padding-top: 140px;
+    padding-bottom: 80px;
+  }
+}
 /* Scroll-grown tube illustration (vertical on desktop, on its side below) */
 .svc-tube {
   display: block;
