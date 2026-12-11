@@ -1759,24 +1759,30 @@ body {
 }
 
 .tp-section .section-header {
-  margin-bottom: 40px;
+  margin-bottom: 48px;
 }
 
+/* Same display type as the rest of the site: weight 500, tight tracking */
 .tp-section .section-title {
-  font-size: clamp(28px, 3.5vw, 42px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: #0f172a;
-  margin-bottom: 10px;
+  margin: 0 auto 16px;
+  max-width: 24ch;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(2rem, 3.8vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  color: #10201b;
+  text-wrap: balance;
 }
 
 .tp-section .section-subtitle {
-  font-size: clamp(14.5px, 1.4vw, 17px);
-  color: #475569;
-  font-weight: 500;
-  max-width: 680px;
+  max-width: 520px;
   margin: 0 auto;
-  line-height: 1.55;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #33443e;
+  text-wrap: balance;
 }
 
 /* Portico interior: dark recess the banners hang inside */
