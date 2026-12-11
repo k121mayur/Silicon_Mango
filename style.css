@@ -1818,372 +1818,348 @@ body {
 }
 
 /* ==========================================================================
-   3. The Four Technology Pillars (Full-Screen 3D Podium Stage & Architectural Backdrop)
+   3. The Four Technology Pillars (Colonnade Banners)
+   Four fabric banners hung between stone columns, poster-style type that
+   bleeds off the cloth edges.
    ========================================================================== */
-.pillars-fullscreen-section {
+.tp-section {
   position: relative;
-  width: 100%;
+  background: #ffffff;
+  padding: 56px 0 48px;
   overflow: hidden;
-  background-color: #ffffff;
-  padding: 45px 0 35px;
 }
 
-.pillars-fullscreen-section .container {
-  position: relative;
-  z-index: 20;
+.tp-section .section-header {
+  margin-bottom: 40px;
 }
 
-.pillars-fullscreen-section .section-header {
-  position: relative;
-  z-index: 20;
-  margin-bottom: 0;
-}
-
-/* Section Header Typography */
-.pillars-fullscreen-section .section-title {
+.tp-section .section-title {
   font-size: clamp(28px, 3.5vw, 42px);
   font-weight: 800;
   letter-spacing: -0.03em;
   color: #0f172a;
   margin-bottom: 10px;
-  position: relative;
-  z-index: 20;
 }
 
-.pillars-fullscreen-section .section-subtitle {
+.tp-section .section-subtitle {
   font-size: clamp(14.5px, 1.4vw, 17px);
   color: #475569;
   font-weight: 500;
   max-width: 680px;
   margin: 0 auto;
   line-height: 1.55;
-  position: relative;
-  z-index: 20;
 }
 
-/* 100% Full-Screen 3D Stage Wrapper - Shifted UP close to heading */
-.pillars-fullscreen-stage {
+/* Portico interior: dark recess the banners hang inside */
+.tp-stage {
+  --beam: clamp(22px, 2.6vw, 34px);
   position: relative;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 35%, rgba(120, 112, 100, 0.18), rgba(0, 0, 0, 0) 70%),
+    linear-gradient(180deg, #1b1c1f 0%, #26282c 45%, #1d1e21 100%);
+  padding: var(--beam) clamp(12px, 3vw, 48px) 0;
+}
+
+/* Architrave beam resting on the capitals */
+.tp-stage::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--beam);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0 1px, rgba(0, 0, 0, 0) 1px 38%, rgba(0, 0, 0, 0.22) 38% calc(38% + 1px), rgba(255, 255, 255, 0.35) calc(38% + 1px) calc(38% + 2px), rgba(0, 0, 0, 0) calc(38% + 2px) 72%, rgba(0, 0, 0, 0.25) 72% calc(72% + 1px), rgba(255, 255, 255, 0.3) calc(72% + 1px) calc(72% + 2px), rgba(0, 0, 0, 0) calc(72% + 2px)),
+    linear-gradient(180deg, #e4e0d9 0%, #cfcac2 60%, #b2ada4 100%);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55), 0 2px 0 rgba(0, 0, 0, 0.35);
+  z-index: 4;
+}
+
+.tp-colonnade {
+  --col: 2.3fr;
+  --gap: 3.6fr;
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: var(--col) var(--gap) var(--col) var(--gap) var(--col) var(--gap) var(--col) var(--gap) var(--col);
+  align-items: start;
+  container-type: inline-size;
+}
+
+/* Rope strung between the column necks, just under the capitals */
+.tp-rope {
+  position: absolute;
+  left: 0;
+  top: calc(var(--capital-h) + 8px);
   width: 100%;
-  max-width: 100%;
-  margin-top: clamp(-60px, -4.5vw, -20px);
-  margin-bottom: 0;
-  overflow: hidden;
+  height: 22px;
+  color: #77736c;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Marble column: Corinthian capital, fluted shaft, Attic base (SVG layers) */
+.tp-colonnade {
+  /* column width = 2.3 / (4 * 5.9 + 2.3) of the colonnade; capital is 100:86 */
+  --col-w: calc(100cqw * 2.3 / 25.9);
+  --capital-h: calc(var(--col-w) * 0.86);
+}
+
+.tp-column {
+  position: relative;
+  z-index: 3;
+  align-self: stretch;
+  background:
+    url('images/tp-column-capital.svg?v=12') center top / 100% auto no-repeat,
+    url('images/tp-column-base.svg?v=5') center bottom / 100% auto no-repeat,
+    url('images/tp-column-shaft.svg?v=5') center top / 100% 100% no-repeat;
+  filter: drop-shadow(10px 6px 12px rgba(0, 0, 0, 0.5)) drop-shadow(-2px 0 3px rgba(0, 0, 0, 0.25));
+}
+
+/* Banner: the link is a still frame (rod, ties, hover area); the cloth inside swings */
+.tp-banner {
+  --bg: #024383;
+  --fg: #ffffff;
+  --accent: #fb7a2e;
+  position: relative;
   z-index: 2;
+  display: block;
+  margin: calc(var(--capital-h) + 14px) 5% 18%;
+  padding-top: 11px;
+  color: var(--fg);
+  text-decoration: none !important;
+  container-type: inline-size;
+  filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.38));
+  transition: filter 0.5s ease;
+}
+.tp-banner:hover,
+.tp-banner:focus-visible {
+  color: var(--fg);
+  filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.5));
+}
+.tp-banner:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 6px;
 }
 
-/* Soft white gradient fade overlays at top and bottom for seamless blending */
-.pillars-fullscreen-stage::before {
+/* Rod through the sleeve, wider than the cloth */
+.tp-banner::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: -7%;
+  right: -7%;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #a19b93 0%, #6d6862 55%, #45423e 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Two cords tying the rod ends up to the rope */
+.tp-banner::after {
   content: "";
   position: absolute;
   top: 0;
-  left: 0;
-  right: 0;
-  height: clamp(45px, 6vw, 95px);
-  background: linear-gradient(to bottom, #ffffff 0%, rgba(255, 255, 255, 0.8) 35%, rgba(255, 255, 255, 0) 100%);
-  z-index: 4;
-  pointer-events: none;
+  left: -3%;
+  right: -3%;
+  height: 16px;
+  border-left: 1.5px solid #77736c;
+  border-right: 1.5px solid #77736c;
 }
 
-.pillars-fullscreen-stage::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: clamp(55px, 7.5vw, 115px);
-  background: linear-gradient(to top, #ffffff 0%, rgba(255, 255, 255, 0.85) 35%, rgba(255, 255, 255, 0) 100%);
-  z-index: 4;
-  pointer-events: none;
-}
+.tp-banner--navy   { --bg: #024383; --fg: #ffffff; --accent: #fb7a2e; }
+.tp-banner--orange { --bg: #fb7a2e; --fg: #1a1206; --accent: #14161a; }
 
-/* 100% Full-Bleed Background Image (4 Alcoves & Stepped Podium with White Fade Mask) */
-.pillars-stage-bg {
+.tp-cloth {
+  --hem: 5cqw;
   position: relative;
-  width: 100%;
-  padding-top: 39.94%; /* Matches native 1024 x 409 aspect ratio */
-  background-image: url('images/pillars-podium-bg.png');
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  background-position: center top;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 82%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 82%, transparent 100%);
-}
-
-/* Pillars Positioning Track over the podium */
-.pillars-stage-track {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 5;
-}
-
-/* Individual Pillar Anchor placed firmly on the top step */
-.podium-pillar-anchor {
-  position: absolute;
-  top: 75.06%; /* Exact top surface of the upper podium step */
-  transform: translate(-50%, -95%);
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  pointer-events: auto;
-  text-decoration: none !important;
-  cursor: pointer;
+  aspect-ratio: 1 / 2.6;
+  padding: calc(12px + 9cqw) 7cqw calc(var(--hem) + 9cqw);
+  background: var(--bg);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--hem)), 50% 100%, 0 calc(100% - var(--hem)));
+  transform-origin: 50% 6px;
+  transition: scale 0.14s ease;
 }
 
-/* Stationary: No upward translation or animation on hover */
-.podium-pillar-anchor:hover,
-.podium-pillar-anchor.hover-active {
-  transform: translate(-50%, -95%);
-}
-
-/* Arch Center Coordinates (20%, 40%, 60%, 80%) */
-.anchor-pillar-1 { left: 19.87%; }
-.anchor-pillar-2 { left: 40.09%; }
-.anchor-pillar-3 { left: 59.81%; }
-.anchor-pillar-4 { left: 79.93%; }
-
-/* Volumetric 3D Ambient Alcove Backlight Aura behind Pillar */
-.podium-pillar-glow {
+/* Fixed fabric: soft glossy folds and a sleeve band */
+.tp-cloth::before {
+  content: "";
   position: absolute;
-  top: 10%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: clamp(120px, 15vw, 240px);
-  height: clamp(180px, 22vw, 340px);
-  border-radius: 50%;
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
-  z-index: 1;
-  opacity: 0.65;
-  filter: blur(24px);
-  transition: opacity 0.4s ease, filter 0.4s ease;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0 12px, rgba(0, 0, 0, 0) 12px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, rgba(255, 255, 255, 0.05) 14%, rgba(0, 0, 0, 0.08) 30%, rgba(255, 255, 255, 0.07) 50%, rgba(0, 0, 0, 0.07) 70%, rgba(255, 255, 255, 0.05) 86%, rgba(0, 0, 0, 0.18) 100%);
 }
-
-.pillar-orange .podium-pillar-glow {
-  background: radial-gradient(ellipse at center, rgba(249, 115, 22, 0.45) 0%, rgba(234, 88, 12, 0.18) 50%, transparent 75%);
-}
-
-.pillar-teal .podium-pillar-glow {
-  background: radial-gradient(ellipse at center, rgba(20, 184, 166, 0.45) 0%, rgba(13, 148, 136, 0.18) 50%, transparent 75%);
-}
-
-.pillar-blue .podium-pillar-glow {
-  background: radial-gradient(ellipse at center, rgba(2, 132, 199, 0.45) 0%, rgba(3, 105, 161, 0.18) 50%, transparent 75%);
-}
-
-.pillar-amber .podium-pillar-glow {
-  background: radial-gradient(ellipse at center, rgba(234, 179, 8, 0.45) 0%, rgba(217, 119, 6, 0.18) 50%, transparent 75%);
-}
-
-.podium-pillar-anchor:hover .podium-pillar-glow,
-.podium-pillar-anchor.hover-active .podium-pillar-glow {
-  opacity: 0.95;
-  filter: blur(30px);
-}
-
-/* 3D Polished Marble Light Sheen across Pillar */
-.pillar-light-sheen {
-  position: absolute;
-  top: 17%;
-  left: 24%;
-  width: 52%;
-  height: 65%;
-  background: linear-gradient(
-    115deg,
-    transparent 0%,
-    transparent 35%,
-    rgba(255, 255, 255, 0.14) 46%,
-    rgba(255, 255, 255, 0.32) 50%,
-    rgba(255, 255, 255, 0.08) 56%,
-    transparent 68%,
-    transparent 100%
-  );
-  pointer-events: none;
-  z-index: 3;
-  border-radius: 4px;
-  mix-blend-mode: overlay;
-  opacity: 0.55;
-  transition: opacity 0.4s ease;
-}
-
-.podium-pillar-anchor:hover .pillar-light-sheen,
-.podium-pillar-anchor.hover-active .pillar-light-sheen {
-  opacity: 0.92;
-}
-
-/* Column Graphic Container (Enlarged Proportions with Volumetric Stacking) */
-.podium-column-graphic {
+.tp-cloth > * {
   position: relative;
-  width: clamp(95px, 11.8vw, 195px);
-  height: clamp(160px, 19.8vw, 330px);
-  filter: drop-shadow(0 14px 26px rgba(15, 23, 42, 0.22)) drop-shadow(0 2px 6px rgba(15, 23, 42, 0.12));
+  z-index: 1;
+}
+/* Hover: one light sweep across the cloth (the cloth itself stays still) */
+.tp-cloth::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   z-index: 2;
-  transition: filter 0.35s ease;
+  pointer-events: none;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0) 65%);
+  transform: translateX(-110%);
+}
+.tp-banner:hover .tp-cloth::after,
+.tp-banner:focus-visible .tp-cloth::after {
+  transform: translateX(110%);
+  transition: transform 1.1s ease-out;
 }
 
-.podium-pillar-anchor:hover .podium-column-graphic,
-.podium-pillar-anchor.hover-active .podium-column-graphic {
-  filter: drop-shadow(0 18px 32px rgba(15, 23, 42, 0.28)) drop-shadow(0 4px 10px rgba(15, 23, 42, 0.16));
+.tp-top {
+  display: flex;
+  align-items: center;
+  padding-bottom: 5cqw;
+  border-bottom: 1px solid color-mix(in srgb, var(--fg) 22%, transparent);
 }
 
-.podium-column-graphic svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-/* Soft contact shadow on podium step */
-.podium-pillar-shadow {
-  width: clamp(85px, 10.5vw, 175px);
-  height: 12px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.08) 55%, transparent 75%);
-  margin-top: -6px;
-}
-
-/* Flute Specular Glint */
-.flute-specular {
-  opacity: 0.35;
-  transition: opacity 0.4s ease;
-}
-
-.podium-pillar-anchor:hover .flute-specular,
-.podium-pillar-anchor.hover-active .flute-specular {
+.tp-mark {
+  font-size: max(10px, 5.6cqw);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: lowercase;
   opacity: 0.85;
 }
 
-/* ==========================================================================
-   Content Row Below Stage - Shifted UP close to the podium steps
-   Aligned with the 4 pillars (centers at 20%, 40%, 60%, 80%)
-   ========================================================================== */
-.pillars-content-row {
-  display: grid;
-  grid-template-columns: 10% repeat(4, 20%) 10%;
-  width: 100%;
-  /* Shifted UP close to the bottom step of the podium */
-  margin-top: clamp(-75px, -6.8vw, -25px);
-  margin-bottom: 0;
-  padding: 0;
-  position: relative;
-  z-index: 20;
+.tp-title {
+  margin: auto 0 0;
+  padding-top: 10cqw;
+  font-family: 'Barlow Condensed', 'Inter', sans-serif;
+  /* one size for all banners: the largest at which "DEPLOYMENTS" still fits (measured) */
+  font-size: 16cqw;
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: var(--fg);
+  hyphens: none;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+.tp-title span {
+  display: block;
+  white-space: nowrap;
 }
 
-.pillar-col-item {
+.tp-bar {
+  display: block;
+  width: 22%;
+  height: 3px;
+  margin: 7cqw 0 5cqw;
+  background: var(--accent);
+}
+
+/* Fixed height (three lines) keeps every title on the same baseline */
+.tp-desc {
+  margin: 0;
+  min-height: calc(3 * 1.3em);
+  font-size: max(11.5px, 6.4cqw);
+  font-weight: 500;
+  line-height: 1.3;
+  color: color-mix(in srgb, var(--fg) 78%, transparent);
+}
+
+.tp-foot {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  text-align: center;
-  padding: 8px 14px;
-  text-decoration: none !important;
-  cursor: pointer;
+  margin-top: 5cqw;
+  padding-top: 5cqw;
+  border-top: 1px solid color-mix(in srgb, var(--fg) 22%, transparent);
+  font-size: max(10px, 5cqw);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.tp-arrow {
+  display: inline-block;
   transition: transform 0.3s ease;
 }
-
-.pillar-col-item:nth-child(1) { grid-column: 2; }
-.pillar-col-item:nth-child(2) { grid-column: 3; }
-.pillar-col-item:nth-child(3) { grid-column: 4; }
-.pillar-col-item:nth-child(4) { grid-column: 5; }
-
-.pillar-col-item:hover,
-.pillar-col-item.hover-active {
-  transform: translateY(-4px);
+.tp-banner:hover .tp-arrow,
+.tp-banner:focus-visible .tp-arrow {
+  transform: translateX(4px);
 }
 
-/* Large Stylized Number at the base (Original Text Design) */
-.pillar-number {
-  font-size: clamp(34px, 3.8vw, 54px);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -2px;
-  margin-top: 2px;
-  margin-bottom: 10px;
-  font-variant-numeric: tabular-nums;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), text-shadow 0.35s ease;
-  position: relative;
+/* Press: the hem lifts slightly; the link opens straight away */
+.tp-banner:active .tp-cloth {
+  scale: 1 0.985;
 }
 
-.pillar-col-item:hover .pillar-number,
-.pillar-col-item.hover-active .pillar-number {
-  transform: scale(1.1);
+/* Entrance: cloth unrolls down from the rod */
+.tp-section.tp-armed .tp-cloth {
+  clip-path: polygon(0 0, 100% 0, 100% 0, 50% 0, 0 0);
+}
+.tp-section.tp-armed.tp-in .tp-cloth {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--hem)), 50% 100%, 0 calc(100% - var(--hem)));
+  transition: clip-path 1s cubic-bezier(0.65, 0, 0.35, 1), scale 0.14s ease;
+}
+.tp-section.tp-in .tp-banner:nth-of-type(2) .tp-cloth { transition-delay: 0.1s, 0s; }
+.tp-section.tp-in .tp-banner:nth-of-type(3) .tp-cloth { transition-delay: 0.2s, 0s; }
+.tp-section.tp-in .tp-banner:nth-of-type(4) .tp-cloth { transition-delay: 0.3s, 0s; }
+
+/* Stone step the colonnade stands on */
+.tp-floor {
+  height: 18px;
+  margin: 0 calc(-1 * clamp(12px, 3vw, 48px));
+  background: linear-gradient(180deg, #e9e7e3 0%, #cfccc6 100%);
+  box-shadow: 0 10px 0 #f3f2ef, 0 10px 18px rgba(0, 0, 0, 0.08);
 }
 
-/* Card Heading (Original Text Design) */
-.pillar-title {
-  font-size: clamp(14.5px, 1.4vw, 19px);
-  font-weight: 800;
-  line-height: 1.35;
-  color: #0f172a;
-  text-align: center;
-  max-width: 220px;
-  margin: 0 auto;
-  letter-spacing: -0.015em;
-  transition: color 0.3s ease;
+@media (prefers-reduced-motion: reduce) {
+  .tp-banner,
+  .tp-cloth,
+  .tp-arrow {
+    transition: none;
+  }
+  .tp-banner:hover .tp-cloth::after,
+  .tp-banner:focus-visible .tp-cloth::after {
+    transition: none;
+    transform: translateX(-110%);
+  }
+  .tp-section.tp-armed .tp-cloth {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--hem)), 50% 100%, 0 calc(100% - var(--hem)));
+  }
 }
 
-/* Pillar Specific Color Schemes (Matches Reference Image) */
-/* 01. Warm Orange */
-.pillar-orange .pillar-number {
-  color: #ea580c;
-  text-shadow: 0 4px 14px rgba(234, 88, 12, 0.24);
-}
-.pillar-orange:hover .pillar-title,
-.pillar-col-item.pillar-orange:hover .pillar-title,
-.pillar-col-item.pillar-orange.hover-active .pillar-title {
-  color: #ea580c;
-}
-
-/* 02. Mint / Emerald Teal */
-.pillar-teal .pillar-number {
-  color: #0d9488;
-  text-shadow: 0 4px 14px rgba(13, 148, 136, 0.24);
-}
-.pillar-teal:hover .pillar-title,
-.pillar-col-item.pillar-teal:hover .pillar-title,
-.pillar-col-item.pillar-teal.hover-active .pillar-title {
-  color: #0d9488;
-}
-
-/* 03. Tech Ocean Sky Blue */
-.pillar-blue .pillar-number {
-  color: #0284c7;
-  text-shadow: 0 4px 14px rgba(2, 132, 199, 0.24);
-}
-.pillar-blue:hover .pillar-title,
-.pillar-col-item.pillar-blue:hover .pillar-title,
-.pillar-col-item.pillar-blue.hover-active .pillar-title {
-  color: #0284c7;
-}
-
-/* 04. Golden Amber */
-.pillar-amber .pillar-number {
-  color: #d97706;
-  text-shadow: 0 4px 14px rgba(217, 119, 6, 0.24);
-}
-.pillar-amber:hover .pillar-title,
-.pillar-col-item.pillar-amber:hover .pillar-title,
-.pillar-col-item.pillar-amber.hover-active .pillar-title {
-  color: #d97706;
-}
-
-/* Responsive Touch & Mobile Handling */
+/* Tablet & phone: drop the columns, banners sit in a 2x2 grid */
 @media (max-width: 767.98px) {
-  .pillars-fullscreen-stage {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 10px;
+  .tp-stage {
+    padding: 28px 16px 20px;
   }
-  .pillars-stage-bg {
-    min-width: 700px;
-    padding-top: 280px;
+  .tp-colonnade {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 16px;
   }
-  .pillars-stage-track {
-    min-width: 700px;
+  .tp-column,
+  .tp-rope,
+  .tp-stage::before,
+  .tp-banner::after {
+    display: none;
   }
-  .pillars-content-row {
-    min-width: 700px;
+  .tp-banner {
+    margin: 0;
+    padding-top: 0;
+  }
+  .tp-banner::before {
+    top: 3px;
+    left: -4%;
+    right: -4%;
+  }
+  .tp-cloth {
+    aspect-ratio: 1 / 1.85;
+  }
+  .tp-floor {
+    display: none;
   }
 }
 
