@@ -47,6 +47,24 @@
   height: 44px;
   width: auto;
 }
+.svc-footer-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  line-height: 1.05;
+}
+.svc-footer-tag {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: var(--footer-text);
+  white-space: nowrap;
+}
+.svc-footer-tag .tagline-pipe {
+  color: #f59e0b;
+  margin: 0 6px;
+}
 .svc-footer p {
   line-height: 1.7;
 }

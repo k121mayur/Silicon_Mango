@@ -15,6 +15,9 @@
     .navbar {
       background-color: #0077b6;
     }
+    .sm-brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .sm-brand-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.01em; opacity: 0.85; margin-top: 2px; white-space: nowrap; }
+    .sm-brand-tag .tagline-pipe { color: #ffb703; margin: 0 4px; }
     .navbar-brand, .nav-link {
       color: #fff !important;
     }
@@ -75,7 +78,7 @@
   <div class="container">
     <a class="navbar-brand d-flex align-items-center" href="index.html">
       <img src="images/logo 1.png" alt="Logo" height="40" class="me-2">
-      <strong>Silicon Mango</strong>
+      <span class="sm-brand-text"><strong>Silicon Mango</strong><span class="sm-brand-tag">10x Better <span class="tagline-pipe" aria-hidden="true">|</span> 10x Cheaper</span></span>
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
       <span class="navbar-toggler-icon"></span>
